@@ -1,0 +1,24 @@
+:root {
+  --color-canvas: #fff;
+  --color-panel: #edf4ff;
+  --color-text: #0b0d10;
+  --color-text-muted: #525963;
+  --color-compare-at: #6f7882;
+  --color-border: #ced6de;
+  --color-primary: #4e2fd2;
+  --color-savings: #0aa288;
+
+  --font-family-sans: system-ui, sans-serif;
+  --font-size-caption: 0.75rem;
+  --font-size-body: 0.875rem;
+  --font-size-step-title: 1.375rem;
+  --font-size-total: 1.5rem;
+
+  --space-compact: 0.5rem;
+  --space-row: 0.75rem;
+  --space-card-gap: 0.9375rem;
+  --space-panel-inset: 1.25rem;
+  --radius-control: 0.25rem;
+  --radius-button: 0.4375rem;
+  --radius-panel: 0.625rem;
+}

@@ -1,9 +1,21 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import database from '../data/db.json'
 import App from './App'
+import { validateCatalog } from './catalog/catalog'
+import { loadCatalog } from './catalog/loadCatalog'
+
+vi.mock('./catalog/loadCatalog', () => ({
+  loadCatalog: vi.fn(),
+}))
+
+beforeEach(() => {
+  vi.mocked(loadCatalog).mockReset()
+  vi.mocked(loadCatalog).mockResolvedValue(validateCatalog(database.catalog))
+})
 
 describe('App', () => {
-  it('renders the bundle builder heading inside the main landmark', () => {
+  it('renders the heading and a ready status after loading the catalog', async () => {
     render(<App />)
 
     expect(screen.getByRole('main')).toContainElement(
@@ -12,5 +24,17 @@ describe('App', () => {
         name: 'EcomExperts Bundle Builder',
       }),
     )
+    expect(await screen.findByText('9 products available.')).toBeInTheDocument()
+  })
+
+  it('offers a retry when the catalog cannot be loaded', async () => {
+    vi.mocked(loadCatalog).mockRejectedValueOnce(new Error('API unavailable'))
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Products could not be loaded.',
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    expect(await screen.findByText('9 products available.')).toBeInTheDocument()
   })
 })
