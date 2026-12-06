@@ -342,7 +342,7 @@
     min-height: 150px;
   }
 
-  @media (max-width: 600px), (pointer: coarse) {
+  @media (max-width: 600px) {
     .variant {
       min-height: 44px;
     }
