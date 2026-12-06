@@ -36,6 +36,77 @@ function quantityButton(scope: HTMLElement, name: string) {
 }
 
 describe('builder and review', () => {
+  it('confirms checkout without changing the current bundle or saved snapshot', () => {
+    renderBuilder()
+    fireEvent.click(
+      review().getByRole('button', { name: 'Save my system for later' }),
+    )
+    const snapshot = window.localStorage.getItem(BUNDLE_STORAGE_KEY)
+    expect(snapshot).not.toBeNull()
+    const camera = card('Wyze Cam v4')
+    const black = within(camera).getByRole('button', { name: 'Black' })
+    fireEvent.click(black)
+    fireEvent.click(
+      quantityButton(camera, 'Increase Wyze Cam v4 Black quantity'),
+    )
+    const writeStorage = vi.spyOn(Storage.prototype, 'setItem')
+
+    const checkout = review().getByRole('button', { name: 'Checkout' })
+    expect(checkout).toBeEnabled()
+    fireEvent.click(checkout)
+
+    expect(review().getByRole('status')).toHaveTextContent('System confirmed.')
+    expect(black).toHaveAttribute('aria-pressed', 'true')
+    expect(
+      review().getByRole('group', { name: 'Wyze Cam v4 Black quantity' }),
+    ).toHaveTextContent(/^1$/)
+    expect(
+      review().getByRole('group', { name: 'Wyze Cam v4 White quantity' }),
+    ).toHaveTextContent(/^1$/)
+    expect(review().getByText('$227.86')).toBeInTheDocument()
+    expect(review().getByText(/saving \$61.91/)).toBeInTheDocument()
+    expect(review().getByText('Plus $9.99/month')).toBeInTheDocument()
+    expect(writeStorage).not.toHaveBeenCalled()
+    expect(window.localStorage.getItem(BUNDLE_STORAGE_KEY)).toBe(snapshot)
+  })
+
+  it('enables checkout only while a valid selection is present', () => {
+    window.localStorage.setItem(
+      BUNDLE_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        quantitiesByVariantId: {
+          'wyze-sense-hub-included': 1,
+          'wyze-cam-v4-white': 1.5,
+          'removed-variant': 1,
+        },
+        activeVariantByProductId: {},
+        openStep: 'plan',
+      }),
+    )
+    renderBuilder()
+
+    const checkout = review().getByRole('button', { name: 'Checkout' })
+    const status = review().getByRole('status')
+    expect(review().getByText('$0.00')).toBeInTheDocument()
+    expect(checkout).toBeDisabled()
+    fireEvent.click(checkout)
+    expect(status).toBeEmptyDOMElement()
+
+    fireEvent.click(
+      quantityButton(card('Cam Unlimited'), 'Increase Cam Unlimited quantity'),
+    )
+    expect(checkout).toBeEnabled()
+    fireEvent.click(checkout)
+    expect(status).toHaveTextContent('System confirmed.')
+
+    fireEvent.click(
+      review().getByRole('button', { name: 'Decrease Cam Unlimited quantity' }),
+    )
+    expect(checkout).toBeDisabled()
+    expect(status).toBeEmptyDOMElement()
+  })
+
   it('restores the explicitly saved bundle after a fresh mount', () => {
     const { unmount } = renderBuilder()
     const camera = card('Wyze Cam v4')

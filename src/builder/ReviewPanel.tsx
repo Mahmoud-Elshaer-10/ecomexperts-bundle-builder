@@ -10,13 +10,16 @@ import styles from './ReviewPanel.module.css'
 
 export function ReviewPanel() {
   const { catalog, state, dispatch, save } = useBundle()
-  const [saveFeedback, setSaveFeedback] = useState<{
+  const [feedback, setFeedback] = useState<{
     state: BundleState
-    succeeded: boolean
+    message: string
   } | null>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const groups = selectReviewGroups(catalog, state)
   const prices = selectPrices(catalog, state)
+  const canCheckout = Object.values(groups).some((lines) =>
+    lines.some((line) => !line.isRequired),
+  )
 
   return (
     <aside className={styles.panel} aria-labelledby="review-title">
@@ -182,21 +185,30 @@ export function ReviewPanel() {
             security bundle!
           </p>
         )}
-        <button className={styles.checkout} type="button" disabled>
+        <button
+          className={styles.checkout}
+          type="button"
+          disabled={!canCheckout}
+          onClick={() => setFeedback({ state, message: 'System confirmed.' })}
+        >
           Checkout
         </button>
         <button
           className={styles.save}
           type="button"
-          onClick={() => setSaveFeedback({ state, succeeded: save() })}
+          onClick={() =>
+            setFeedback({
+              state,
+              message: save()
+                ? 'System saved on this device.'
+                : 'Couldn’t save on this device.',
+            })
+          }
         >
           Save my system for later
         </button>
-        <p className={styles.saveFeedback} role="status">
-          {saveFeedback?.state === state &&
-            (saveFeedback.succeeded
-              ? 'System saved on this device.'
-              : 'Couldn’t save on this device.')}
+        <p className={styles.feedback} role="status">
+          {feedback?.state === state && feedback.message}
         </p>
       </div>
     </aside>

@@ -1,6 +1,6 @@
 # EcomExperts Bundle Builder
 
-Frontend take-home, Test ID 47807. The interactive builder includes four accordion steps, a responsive review panel, synchronized variant quantities, and a way to save the system for later. Checkout is disabled.
+Frontend take-home, Test ID 47807. The interactive builder includes four accordion steps, a responsive review panel, synchronized variant quantities, and a way to save the system for later. Checkout confirms the current configuration in the review panel when the bundle contains a valid selection.
 
 ## Local setup
 
