@@ -31,6 +31,7 @@
 }
 
 .headerButton {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   width: 100%;
@@ -39,18 +40,37 @@
   gap: 8px;
   padding: 16px 15px;
   border: 0;
-  border-top: 1px solid #a2a2a2;
-  border-bottom: 1px solid #a2a2a2;
   background: transparent;
   color: var(--color-text);
   cursor: pointer;
   text-align: left;
 }
 
+.headerButton::before,
+.headerButton::after {
+  position: absolute;
+  inset-inline: 0;
+  block-size: 1px;
+  background: rgb(31 31 31 / 50%);
+  content: '';
+  pointer-events: none;
+}
+
+.headerButton::before {
+  inset-block-start: 0;
+}
+
+.headerButton::after {
+  inset-block-end: 0;
+}
+
 .open .headerButton {
   min-height: 61px;
-  padding-bottom: 12px;
-  border-bottom: 0;
+  padding-block: 20px 15px;
+}
+
+.open .headerButton::after {
+  display: none;
 }
 
 .headerButton:hover {
@@ -67,7 +87,8 @@
 
 .stepIcon {
   width: 26px;
-  height: 27px;
+  height: auto;
+  max-height: 27px;
   flex: none;
   object-fit: contain;
 }
@@ -77,14 +98,15 @@
   min-width: 0;
   font-size: var(--font-size-step-title);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1;
 }
 
 .selectedCount {
   flex: none;
   color: var(--color-primary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 16px;
   white-space: nowrap;
 }
 
@@ -127,15 +149,20 @@
   min-width: 242px;
   min-height: 39px;
   margin-top: 15px;
-  padding: 5px 24px;
+  padding: 5px 20px;
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-button);
   background: transparent;
   color: var(--color-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
+  line-height: 24px;
+}
+
+.step[data-step='cameras'] .next {
+  inline-size: min(242px, 100%);
 }
 
 .next:hover {
@@ -155,7 +182,11 @@
 @media (max-width: 600px) {
   .step {
     margin-bottom: 0;
-    padding-top: 8px;
+    padding-top: 5px;
+  }
+
+  .step:first-child {
+    padding-top: 0;
   }
 
   .open {
@@ -165,7 +196,7 @@
   .stepLabel,
   .open .stepLabel {
     padding-bottom: 5px;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .headerButton,
@@ -176,7 +207,15 @@
 
   .stepIcon {
     width: 20px;
-    height: 20px;
+    height: auto;
+  }
+
+  .step[data-step='plan'] .headerButton {
+    min-height: 65px;
+  }
+
+  .step[data-step='plan'] .stepIcon {
+    width: 24px;
   }
 
   .stepTitle {

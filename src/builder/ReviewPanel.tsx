@@ -29,7 +29,11 @@ export function ReviewPanel() {
 
         {REVIEW_GROUPS.map((group) =>
           groups[group].length > 0 ? (
-            <section key={group} className={styles.group}>
+            <section
+              key={group}
+              className={styles.group}
+              data-review-group={group}
+            >
               <h3>{group}</h3>
               <ul className={styles.lines}>
                 {groups[group].map((line) => {
@@ -50,7 +54,7 @@ export function ReviewPanel() {
 
                   return (
                     <li key={variant.id} className={styles.line}>
-                      <div className={styles.item}>
+                      <div className={monthly ? styles.planItem : styles.item}>
                         <span
                           className={
                             monthly ? styles.planIcon : styles.thumbnail

@@ -31,7 +31,12 @@ export function QuantityStepper({
         disabled={!canDecrease}
         onClick={() => onChange(-1)}
       >
-        <img src={assetUrl(`assets/icons/${appearance}-decrease.svg`)} alt="" />
+        <span className={styles.surface}>
+          <img
+            src={assetUrl(`assets/icons/${appearance}-decrease.svg`)}
+            alt=""
+          />
+        </span>
       </button>
       <span className={styles.quantity}>{quantity}</span>
       <button
@@ -40,7 +45,12 @@ export function QuantityStepper({
         disabled={!canIncrease}
         onClick={() => onChange(1)}
       >
-        <img src={assetUrl(`assets/icons/${appearance}-increase.svg`)} alt="" />
+        <span className={styles.surface}>
+          <img
+            src={assetUrl(`assets/icons/${appearance}-increase.svg`)}
+            alt=""
+          />
+        </span>
       </button>
     </div>
   )

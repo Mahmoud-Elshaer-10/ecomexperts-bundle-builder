@@ -44,15 +44,16 @@
     inline-size: auto;
     block-size: auto;
     margin: 0;
-    padding: 28px 16px 20px;
+    padding: 31px 21px 20px;
     overflow: visible;
     clip-path: none;
     white-space: normal;
     text-align: center;
-    font-size: clamp(1.75rem, 8.2vw, 2rem);
+    color: #1f1f1f;
+    font-size: clamp(1.75rem, 8.2vw, 31.875px);
     font-weight: 700;
-    line-height: 1.14;
-    letter-spacing: -0.045em;
+    line-height: 1.1;
+    letter-spacing: -0.064px;
   }
 
   .layout {

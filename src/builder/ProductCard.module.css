@@ -3,18 +3,17 @@
   box-sizing: border-box;
   display: flex;
   min-width: 0;
-  min-height: 158px;
+  min-height: 159px;
   align-items: center;
   gap: 10px;
-  padding: 10px;
-  border: 1px solid transparent;
+  padding: 9px;
+  border: 2px solid transparent;
   border-radius: 10px;
   background: #fff;
 }
 
 .selected {
   border-color: var(--color-card-selected);
-  box-shadow: 0 0 0 1px var(--color-card-selected);
 }
 
 .badge {
@@ -22,13 +21,13 @@
   top: 9px;
   left: 9px;
   z-index: 1;
-  padding: 4px 7px;
+  padding: 2px 6px;
   border-radius: 10px;
   background: var(--color-primary);
   color: white;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 15px;
   white-space: nowrap;
 }
 
@@ -53,21 +52,23 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  gap: 7px;
+  gap: 10px;
 }
 
 .name {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  line-height: 1.1;
+  letter-spacing: 0.6px;
+  line-height: 16px;
   overflow-wrap: break-word;
 }
 
 .description {
-  margin: 0;
+  margin: -2px 0 0;
   color: #575757;
   font-size: 12px;
+  letter-spacing: 0.6px;
   line-height: 1.3;
   overflow-wrap: break-word;
 }
@@ -95,18 +96,19 @@
   display: inline-flex;
   min-width: 44px;
   min-height: 26px;
+  height: 26px;
   align-items: center;
   justify-content: center;
   gap: 2px;
   padding: 1px 5px;
-  border: 1px solid #ccc;
+  border: 0.5px solid #ccc;
   border-radius: 2px;
   background: white;
   color: #1f1f1f;
   cursor: pointer;
   font: inherit;
   font-size: 10px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.6px;
   line-height: 1;
 }
 
@@ -115,9 +117,9 @@
 }
 
 .variant[aria-pressed='true'] {
-  border-color: #168b76;
-  background: #eafbf6;
-  font-weight: 600;
+  border-color: var(--color-savings);
+  background: rgb(29 240 187 / 4%);
+  padding-inline: 3px;
 }
 
 .variant img {
@@ -130,7 +132,7 @@
   display: flex;
   min-width: 0;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
@@ -140,15 +142,17 @@
   display: flex;
   margin-inline-start: auto;
   flex-direction: column;
+  gap: 3px;
   align-items: end;
   color: #575757;
-  font-size: 14px;
-  line-height: 1.15;
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  line-height: 16px;
   white-space: nowrap;
 }
 
 .comparePrice {
-  color: #c91d11;
+  color: #d8392b;
   text-decoration: line-through;
 }
 
@@ -163,7 +167,7 @@
 
 @container (width >= 700px) {
   .card {
-    gap: 17px;
+    gap: 19px;
   }
 
   .description {
@@ -171,7 +175,44 @@
   }
 
   .purchase {
-    padding-inline-start: 7px;
+    padding-inline-start: 5px;
+  }
+
+  .variants:has(.variant:nth-child(3)) .variant:nth-child(-n + 2) img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .variants:has(.variant:nth-child(3)) .variant:nth-child(3) img {
+    width: 23px;
+  }
+}
+
+@container (700px <= width <= 760px) {
+  [data-step='cameras'] .content {
+    flex: 0 1 205px;
+  }
+
+  [data-step='cameras'] .content:has(.variant:nth-child(3)) {
+    flex-basis: 219.5px;
+  }
+
+  [data-step='cameras'] .card:nth-child(n + 3) {
+    gap: 13px;
+  }
+
+  [data-step='cameras'] .card:not(:has(.variants)) .description {
+    min-block-size: 48px;
+  }
+
+  [data-step='cameras'] .card:nth-child(odd):last-child {
+    width: 360px;
+  }
+
+  /* Give Manrope room to keep the centered card description on three lines. */
+  [data-step='cameras'] .card:nth-child(odd):last-child .description {
+    width: 223px;
+    max-width: calc(100% + 18px);
   }
 }
 

@@ -1,38 +1,62 @@
 .stepper {
   display: inline-grid;
-  grid-template-columns: 20px minmax(20px, max-content) 20px;
+  grid-template-columns: 24px 22px 24px;
   align-items: center;
   justify-items: center;
-  gap: 5px;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.stepper[data-appearance='review'] {
+  grid-template-columns: 24px 28px 24px;
+  font-size: 14px;
+  line-height: 16px;
 }
 
 .stepper button {
   display: grid;
   place-items: center;
-  inline-size: 100%;
-  min-block-size: 20px;
+  inline-size: 24px;
+  block-size: 24px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-control);
-  background: #eef3f7;
+  background: transparent;
   cursor: pointer;
 }
 
-.stepper[data-appearance='review'] button {
+.surface {
+  display: grid;
+  inline-size: 20px;
+  block-size: 20px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: #f0f4f7;
+}
+
+.stepper[data-appearance='review'] .surface {
   background: var(--color-canvas);
 }
 
-.stepper button:enabled:hover {
+.stepper button:enabled:hover .surface {
   border-color: var(--color-primary);
   background: #f4f0ff;
 }
 
 .stepper button:disabled {
-  border-color: #e3e9f0;
-  background: #fafcff;
   cursor: default;
+}
+
+.stepper button:disabled .surface {
+  border-color: #e3e9f0;
+  background: var(--color-canvas);
+}
+
+.stepper[data-appearance='review'] button:disabled .surface {
+  border-color: var(--color-border);
+  background: #f0f1f2;
 }
 
 .stepper button:disabled img {
@@ -44,17 +68,9 @@
 }
 
 .quantity {
-  min-inline-size: 16px;
   text-align: center;
 }
 
-@media (max-width: 600px), (pointer: coarse) {
-  .stepper {
-    grid-template-columns: 44px minmax(18px, max-content) 44px;
-    gap: 3px;
-  }
-
-  .stepper button {
-    min-block-size: 44px;
-  }
+.stepper[data-appearance='review'] .quantity {
+  font-weight: 600;
 }
