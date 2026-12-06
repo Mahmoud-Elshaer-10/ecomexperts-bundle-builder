@@ -225,28 +225,90 @@
 @container (700px <= width <= 760px) {
   [data-step='cameras'] .content {
     flex: 0 1 205px;
+    gap: 0;
   }
 
-  [data-step='cameras'] .content:has(.variant:nth-child(3)) {
-    flex-basis: 219.5px;
+  [data-step='cameras'] .card:first-child .content {
+    flex: 1;
+  }
+
+  [data-step='cameras'] .badge + .imageContainer {
+    align-self: stretch;
   }
 
   [data-step='cameras'] .card:nth-child(n + 3) {
-    gap: 13px;
+    --media-gap: 13px;
+    gap: var(--media-gap);
   }
 
-  [data-step='cameras'] .card:not(:has(.variants)) .description {
-    min-block-size: 48px;
+  [data-step='cameras'] .card:nth-child(n + 3) .badge + .imageContainer {
+    flex-basis: 100px;
+  }
+
+  [data-step='cameras'] .productImage {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  [data-step='cameras'] .description {
+    margin-top: 8px;
+    line-height: 16px;
+  }
+
+  [data-step='cameras'] .card:not(:has(.variants)) .description a {
+    display: block;
+    width: fit-content;
+  }
+
+  [data-step='cameras'] .variants {
+    max-inline-size: 100%;
+    align-self: start;
+    margin-block-start: 10px;
+  }
+
+  [data-step='cameras'] .card:nth-child(n + 3) .variants {
+    margin-block-start: 8px;
+  }
+
+  [data-step='cameras'] .purchase {
+    gap: 10px;
+    margin-block-start: 10px;
+    padding-inline-start: 0;
+  }
+
+  [data-step='cameras'] .card:nth-child(n + 3) .purchase {
+    column-gap: 46px;
+  }
+
+  [data-step='cameras'] .purchase > [data-appearance='card'] {
+    display: flex;
+    min-inline-size: 80px;
+    align-self: stretch;
+    justify-content: center;
+    gap: 8px;
+    padding-block: 2px;
+  }
+
+  [data-step='cameras'] .prices {
+    flex: 1;
+    align-self: stretch;
+    align-items: stretch;
+    justify-content: center;
+    text-align: right;
   }
 
   [data-step='cameras'] .card:nth-child(odd):last-child {
-    width: 360px;
+    --centered-card-width: 360px;
+    width: var(--centered-card-width);
   }
 
-  /* Give Manrope room to keep the centered card description on three lines. */
   [data-step='cameras'] .card:nth-child(odd):last-child .description {
-    width: 223px;
-    max-width: calc(100% + 18px);
+    /* Let Manrope use the room after the 11px insets and 101px image. */
+    inline-size: calc(
+      var(--centered-card-width) - 22px - 101px - var(--media-gap)
+    );
+    max-inline-size: none;
+    text-wrap: balance;
   }
 }
 
@@ -279,11 +341,11 @@
   .card {
     min-height: 150px;
   }
-}
 
-@media (max-width: 600px), (pointer: coarse) {
-  .variant {
-    min-height: 44px;
+  @media (max-width: 600px), (pointer: coarse) {
+    .variant {
+      min-height: 44px;
+    }
   }
 }
 
