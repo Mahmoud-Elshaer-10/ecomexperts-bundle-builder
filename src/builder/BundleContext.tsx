@@ -1,13 +1,15 @@
 import { createContext, useContext, useReducer } from 'react'
 import type { Dispatch, ReactNode } from 'react'
 import type { Catalog } from '../catalog/catalog'
-import { bundleReducer, createInitialBundleState } from './state'
+import { loadSavedBundle, saveBundle } from './persistence'
+import { bundleReducer } from './state'
 import type { BundleAction, BundleState } from './state'
 
 interface BundleContextValue {
   catalog: Catalog
   state: BundleState
   dispatch: Dispatch<BundleAction>
+  save: () => boolean
 }
 
 const BundleContext = createContext<BundleContextValue | null>(null)
@@ -23,10 +25,17 @@ export function BundleProvider({
     (current: BundleState, action: BundleAction) =>
       bundleReducer(catalog, current, action),
     catalog,
-    createInitialBundleState,
+    loadSavedBundle,
   )
   return (
-    <BundleContext.Provider value={{ catalog, state, dispatch }}>
+    <BundleContext.Provider
+      value={{
+        catalog,
+        state,
+        dispatch,
+        save: () => saveBundle(catalog, state),
+      }}
+    >
       {children}
     </BundleContext.Provider>
   )

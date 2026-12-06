@@ -1,12 +1,16 @@
 # EcomExperts Bundle Builder
 
-Frontend take-home, Test ID 47807. The interactive builder includes four accordion steps, a responsive review panel, and synchronized variant quantities. Checkout and Save are disabled in Milestone 3.
+Frontend take-home, Test ID 47807. The interactive builder includes four accordion steps, a responsive review panel, synchronized variant quantities, and a way to save the system for later. Checkout is disabled.
 
 ## Local setup
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` to start Vite and JSON Server together. Vite proxies `/api/catalog` to JSON Server's `/catalog` resource. API failures surface a retryable error in the app.
 
 Run `npm run build` to produce `dist/` and `npm run preview` to serve it locally. The production build includes the catalog from `data/db.json` and works on a static host without an API server. Both modes use the same validation logic and catalog source.
+
+## Saving your system
+
+**Save my system for later** stores one configuration in the current browser for this site. Click Save again to replace it after editing. The app restores the saved variant quantities, active variants, plan selection, and open step after loading the catalog. Prices, savings, and the required hub are recalculated from the current catalog. If the catalog changes, removed entries are ignored and quantities follow the current limits. When storage is unavailable or the snapshot is unreadable, the builder opens with catalog defaults.
 
 ## Quality checks
 
@@ -15,7 +19,7 @@ Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and
 ## Design and pricing decisions
 
 - The primary desktop frame governs the two-column layout. Frame 1736 is a separate desktop composition at the same 1440 px width. Its stacked review is a useful pattern when the available width falls below the 999 px needed for both panes and their gap. The mobile reference guides phone spacing. Steps 2–4 extend the primary accordion and card patterns because their expanded states are incomplete.
-- Cameras opens on first load at every width, so the expanded view is taller than the collapsed mobile reference. Quantity buttons use 20 px visible surfaces centered in 24 px targets. Review rows reflow when their content needs more space.
+- Cameras opens by default at every width, so the expanded view is taller than the collapsed mobile reference. Quantity buttons use 20 px visible surfaces centered in 24 px targets. Review rows reflow when their content needs more space.
 - Review category labels and savings text use darker versions of the reference colors to preserve text contrast on the blue panel.
 - The first Next button reads **Next: Choose your plan**, following the written order and the primary frame.
 - Wyze Cam Pan v3 uses the primary product card’s $34.98 sale price and $39.98 compare-at price per unit throughout. The reference review line and aggregate totals differ from the catalog-based calculations.

@@ -1,19 +1,25 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import database from '../../data/db.json'
 import { validateCatalog } from '../catalog/catalog'
 import { BuilderScreen } from './BuilderScreen'
 import { BundleProvider } from './BundleContext'
+import { BUNDLE_STORAGE_KEY } from './persistence'
 
 const catalog = validateCatalog(database.catalog)
 
 function renderBuilder() {
-  render(
+  return render(
     <BundleProvider catalog={catalog}>
       <BuilderScreen />
     </BundleProvider>,
   )
 }
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  window.localStorage.removeItem(BUNDLE_STORAGE_KEY)
+})
 
 function review() {
   return within(
@@ -30,6 +36,108 @@ function quantityButton(scope: HTMLElement, name: string) {
 }
 
 describe('builder and review', () => {
+  it('restores the explicitly saved bundle after a fresh mount', () => {
+    const { unmount } = renderBuilder()
+    const camera = card('Wyze Cam v4')
+    const whiteQuantity = 'Wyze Cam v4 White quantity'
+    const blackQuantity = 'Wyze Cam v4 Black quantity'
+    const sensorQuantity = 'Wyze Sense Motion Sensor quantity'
+    const camerasStep = () =>
+      screen.getByRole('button', { name: /choose your cameras/i })
+    const sensorsStep = () =>
+      screen.getByRole('button', { name: /choose your sensors/i })
+    const save = review().getByRole('button', {
+      name: 'Save my system for later',
+    })
+
+    expect(window.localStorage.getItem(BUNDLE_STORAGE_KEY)).toBeNull()
+    fireEvent.click(quantityButton(camera, 'Increase ' + whiteQuantity))
+    fireEvent.click(within(camera).getByRole('button', { name: 'Black' }))
+    fireEvent.click(quantityButton(camera, 'Increase ' + blackQuantity))
+    fireEvent.click(sensorsStep())
+    fireEvent.click(
+      quantityButton(
+        card('Wyze Sense Motion Sensor'),
+        'Increase ' + sensorQuantity,
+      ),
+    )
+    expect(window.localStorage.getItem(BUNDLE_STORAGE_KEY)).toBeNull()
+    const total =
+      review().getByText('One-time total').parentElement?.textContent
+    const savings = review().getByText(/you’re saving/i).textContent
+
+    fireEvent.click(save)
+    expect(review().getByRole('status')).toHaveTextContent('System saved')
+    const snapshot = window.localStorage.getItem(BUNDLE_STORAGE_KEY)
+    expect(snapshot).not.toBeNull()
+
+    fireEvent.click(camerasStep())
+    fireEvent.click(
+      quantityButton(card('Wyze Cam v4'), 'Increase ' + blackQuantity),
+    )
+    fireEvent.click(
+      review().getByRole('button', { name: 'Decrease Cam Unlimited quantity' }),
+    )
+    expect(window.localStorage.getItem(BUNDLE_STORAGE_KEY)).toBe(snapshot)
+
+    unmount()
+    renderBuilder()
+
+    expect(sensorsStep()).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      within(card('Wyze Sense Motion Sensor')).getByRole('group', {
+        name: sensorQuantity,
+      }),
+    ).toHaveTextContent(/^3$/)
+    expect(review().getByText('Plus $9.99/month')).toBeInTheDocument()
+    expect(
+      review().getByRole('button', {
+        name: 'Decrease Wyze Sense Hub quantity',
+      }),
+    ).toBeDisabled()
+    expect(
+      review().getByText('One-time total').parentElement?.textContent,
+    ).toBe(total)
+    expect(review().getByText(/you’re saving/i).textContent).toBe(savings)
+    expect(
+      review().getByRole('group', { name: whiteQuantity }),
+    ).toHaveTextContent(/^2$/)
+    expect(
+      review().getByRole('group', { name: blackQuantity }),
+    ).toHaveTextContent(/^1$/)
+
+    fireEvent.click(camerasStep())
+    expect(
+      within(card('Wyze Cam v4')).getByRole('button', { name: 'Black' }),
+    ).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('reports a save failure and leaves the previous snapshot available', () => {
+    renderBuilder()
+    const save = review().getByRole('button', {
+      name: 'Save my system for later',
+    })
+    fireEvent.click(save)
+    const snapshot = window.localStorage.getItem(BUNDLE_STORAGE_KEY)
+    expect(snapshot).not.toBeNull()
+
+    fireEvent.click(
+      quantityButton(
+        card('Wyze Cam v4'),
+        'Increase Wyze Cam v4 White quantity',
+      ),
+    )
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementationOnce(() => {
+      throw new Error('Storage quota exceeded')
+    })
+    fireEvent.click(save)
+
+    expect(review().getByRole('status')).toHaveTextContent('Couldn’t save')
+    expect(window.localStorage.getItem(BUNDLE_STORAGE_KEY)).toBe(snapshot)
+    expect(save).toBeEnabled()
+    expect(review().getByText('$227.86')).toBeInTheDocument()
+  })
+
   it('starts on cameras and advances through the approved step order', () => {
     renderBuilder()
 

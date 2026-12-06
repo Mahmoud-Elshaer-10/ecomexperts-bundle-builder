@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import database from '../data/db.json'
 import App from './App'
+import { BUNDLE_STORAGE_KEY } from './builder/persistence'
 import { validateCatalog } from './catalog/catalog'
 import { loadCatalog } from './catalog/loadCatalog'
 
@@ -14,15 +15,21 @@ beforeEach(() => {
   vi.mocked(loadCatalog).mockResolvedValue(validateCatalog(database.catalog))
 })
 
+afterEach(() => vi.restoreAllMocks())
+
 describe('App', () => {
   it('renders the builder and review after loading the catalog', async () => {
+    const readStorage = vi.spyOn(Storage.prototype, 'getItem')
     render(<App />)
 
+    expect(screen.getByRole('status')).toHaveTextContent('Loading products')
+    expect(readStorage).not.toHaveBeenCalled()
     expect(
       await screen.findByRole('complementary', {
         name: 'Your security system',
       }),
     ).toBeInTheDocument()
+    expect(readStorage).toHaveBeenCalledWith(BUNDLE_STORAGE_KEY)
     expect(screen.getByRole('main')).toContainElement(
       screen.getByRole('heading', {
         level: 1,

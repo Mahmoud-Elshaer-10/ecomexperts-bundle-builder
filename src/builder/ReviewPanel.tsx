@@ -1,14 +1,19 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { REVIEW_GROUPS } from '../catalog/catalog'
 import { useBundle } from './BundleContext'
 import { QuantityStepper } from './QuantityStepper'
 import { selectPrices, selectReviewGroups } from './selectors'
 import { getQuantityLimit } from './state'
+import type { BundleState } from './state'
 import { assetUrl, formatMoney } from './ui'
 import styles from './ReviewPanel.module.css'
 
 export function ReviewPanel() {
-  const { catalog, state, dispatch } = useBundle()
+  const { catalog, state, dispatch, save } = useBundle()
+  const [saveFeedback, setSaveFeedback] = useState<{
+    state: BundleState
+    succeeded: boolean
+  } | null>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const groups = selectReviewGroups(catalog, state)
   const prices = selectPrices(catalog, state)
@@ -180,9 +185,19 @@ export function ReviewPanel() {
         <button className={styles.checkout} type="button" disabled>
           Checkout
         </button>
-        <button className={styles.save} type="button" disabled>
+        <button
+          className={styles.save}
+          type="button"
+          onClick={() => setSaveFeedback({ state, succeeded: save() })}
+        >
           Save my system for later
         </button>
+        <p className={styles.saveFeedback} role="status">
+          {saveFeedback?.state === state &&
+            (saveFeedback.succeeded
+              ? 'System saved on this device.'
+              : 'Couldn’t save on this device.')}
+        </p>
       </div>
     </aside>
   )

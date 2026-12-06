@@ -268,11 +268,11 @@
   display: block;
   width: 100%;
   border: 0;
-  cursor: not-allowed;
 }
 
 .checkout {
   min-height: 48px;
+  cursor: not-allowed;
   border-radius: 4px;
   background: var(--color-primary);
   color: white;
@@ -287,6 +287,7 @@
   align-items: flex-start;
   justify-content: center;
   min-height: 24px;
+  cursor: pointer;
   padding: 8px 0 0;
   background: transparent;
   color: #575757;
@@ -295,6 +296,14 @@
   font-style: italic;
   line-height: 17px;
   text-decoration: underline;
+}
+
+.saveFeedback {
+  margin: 0;
+  color: #575757;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
 }
 
 @media (min-width: 1200px) {
