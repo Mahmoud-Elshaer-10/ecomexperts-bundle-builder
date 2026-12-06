@@ -96,35 +96,53 @@
   display: inline-flex;
   min-width: 44px;
   min-height: 26px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.variant[data-variant-id='wyze-cam-v4-grey'] {
+  --variant-width: 63px;
+}
+
+.variantSurface {
+  display: inline-flex;
+  width: var(--variant-width, 65px);
   height: 26px;
   align-items: center;
   justify-content: center;
-  gap: 2px;
   padding: 1px 5px;
-  border: 0.5px solid #ccc;
-  border-radius: 2px;
+  border-radius: inherit;
   background: white;
+  /* An inset stroke keeps the Figma half-pixel border out of layout. */
+  box-shadow: inset 0 0 0 0.5px var(--variant-stroke, #ccc);
   color: #1f1f1f;
-  cursor: pointer;
-  font: inherit;
   font-size: 10px;
+  font-weight: 400;
   letter-spacing: 0.6px;
   line-height: 1;
+  white-space: nowrap;
 }
 
-.variant:hover {
-  border-color: #0aa288;
-}
-
+.variant:hover,
 .variant[aria-pressed='true'] {
-  border-color: var(--color-savings);
-  background: rgb(29 240 187 / 4%);
-  padding-inline: 3px;
+  --variant-stroke: var(--color-savings);
 }
 
-.variant img {
+:where(.variant[aria-pressed='true']) .variantSurface {
+  padding-inline: 3px;
+  background: rgb(29 240 187 / 4%);
+}
+
+.variantSurface img {
   width: 22px;
   height: 22px;
+  flex: none;
   object-fit: contain;
 }
 
@@ -178,13 +196,29 @@
     padding-inline-start: 5px;
   }
 
-  .variants:has(.variant:nth-child(3)) .variant:nth-child(-n + 2) img {
+  .variant[data-variant-id^='wyze-cam-v4-'] img {
+    border-radius: 5px;
+    object-fit: fill;
+  }
+
+  .variant[data-variant-id='wyze-cam-v4-white'] img {
     width: 28px;
     height: 28px;
   }
 
-  .variants:has(.variant:nth-child(3)) .variant:nth-child(3) img {
+  .variant[data-variant-id='wyze-cam-v4-grey'] img {
+    width: 28px;
+    height: 27px;
+  }
+
+  .variant[data-variant-id='wyze-cam-v4-black'] img {
     width: 23px;
+  }
+
+  .variant[data-variant-id='wyze-cam-floodlight-v2-white'] img {
+    width: 24px;
+    height: 25px;
+    object-fit: cover;
   }
 }
 
@@ -230,12 +264,12 @@
     height: 85px;
   }
 
-  .variant {
-    gap: 1px;
+  .variantSurface {
+    width: auto;
     padding-inline: 3px;
   }
 
-  .variant img {
+  .variantSurface img {
     width: 18px;
     height: 18px;
   }
@@ -250,7 +284,6 @@
 @media (max-width: 600px), (pointer: coarse) {
   .variant {
     min-height: 44px;
-    padding-block: 5px;
   }
 }
 

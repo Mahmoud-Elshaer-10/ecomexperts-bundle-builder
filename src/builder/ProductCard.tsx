@@ -63,6 +63,7 @@ export function ProductCard({ product }: { product: Product }) {
               <button
                 aria-pressed={variant.id === activeVariant.id}
                 className={styles.variant}
+                data-variant-id={variant.id}
                 key={variant.id}
                 onClick={() =>
                   dispatch({
@@ -73,10 +74,12 @@ export function ProductCard({ product }: { product: Product }) {
                 }
                 type="button"
               >
-                {variant.thumbnailPath && (
-                  <img alt="" src={assetUrl(variant.thumbnailPath)} />
-                )}
-                <span>{variant.label}</span>
+                <span className={styles.variantSurface}>
+                  {variant.thumbnailPath && (
+                    <img alt="" src={assetUrl(variant.thumbnailPath)} />
+                  )}
+                  <span>{variant.label}</span>
+                </span>
               </button>
             ))}
           </div>
