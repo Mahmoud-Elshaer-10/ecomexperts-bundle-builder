@@ -14,6 +14,21 @@ export type BundleAction =
   | { type: 'toggle-step'; step: Step }
   | { type: 'advance-step'; step: Step }
 
+export function getQuantityLimit(product: Product, variant: Variant): number {
+  return product.billingCadence === 'monthly'
+    ? 1
+    : (variant.quantityLimit ?? DEFAULT_QUANTITY_LIMIT)
+}
+
+export function isRequiredVariant(
+  catalog: Catalog,
+  variantId: string,
+): boolean {
+  return catalog.products.some(
+    (product) => product.requiresVariantId === variantId,
+  )
+}
+
 function findVariant(
   catalog: Catalog,
   variantId: string,
@@ -100,19 +115,14 @@ export function bundleReducer(
       if (
         !selected ||
         !Number.isSafeInteger(value) ||
-        catalog.products.some(
-          (product) => product.requiresVariantId === action.variantId,
-        )
+        isRequiredVariant(catalog, action.variantId)
       )
         return state
 
       const { product, variant } = selected
       const current = state.quantitiesByVariantId[variant.id] ?? 0
       const requested = action.type === 'set-quantity' ? value : current + value
-      const limit =
-        product.billingCadence === 'monthly'
-          ? 1
-          : (variant.quantityLimit ?? DEFAULT_QUANTITY_LIMIT)
+      const limit = getQuantityLimit(product, variant)
       const quantity = Math.min(limit, Math.max(0, requested))
       const quantities = { ...state.quantitiesByVariantId }
 

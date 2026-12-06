@@ -15,16 +15,20 @@ beforeEach(() => {
 })
 
 describe('App', () => {
-  it('renders the heading and a ready status after loading the catalog', async () => {
+  it('renders the builder and review after loading the catalog', async () => {
     render(<App />)
 
+    expect(
+      await screen.findByRole('complementary', {
+        name: 'Your security system',
+      }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('main')).toContainElement(
       screen.getByRole('heading', {
         level: 1,
-        name: 'EcomExperts Bundle Builder',
+        name: 'Let’s get started!',
       }),
     )
-    expect(await screen.findByText('9 products available.')).toBeInTheDocument()
   })
 
   it('offers a retry when the catalog cannot be loaded', async () => {
@@ -35,6 +39,10 @@ describe('App', () => {
       'Products could not be loaded.',
     )
     fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
-    expect(await screen.findByText('9 products available.')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('complementary', {
+        name: 'Your security system',
+      }),
+    ).toBeInTheDocument()
   })
 })

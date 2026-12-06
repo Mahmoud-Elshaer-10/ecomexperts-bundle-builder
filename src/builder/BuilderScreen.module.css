@@ -1,0 +1,62 @@
+.screen {
+  inline-size: min(calc(100% - 48px), var(--width-builder));
+  margin-inline: auto;
+  container: builder-layout / inline-size;
+}
+
+.title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  max-inline-size: 58rem;
+  margin-inline: auto;
+  padding-block: 32px;
+}
+
+/* 620px for cards, 350px for the review, and the 29px column gap. */
+@container builder-layout (min-width: 999px) {
+  .layout {
+    grid-template-columns: minmax(620px, 768fr) minmax(350px, 399fr);
+    gap: 29px;
+    max-inline-size: none;
+    padding-block: 49px 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .screen {
+    inline-size: 100%;
+  }
+
+  .title {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: 28px 16px 20px;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    text-align: center;
+    font-size: clamp(1.75rem, 8.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.045em;
+  }
+
+  .layout {
+    gap: 0;
+    padding-block: 0;
+  }
+}

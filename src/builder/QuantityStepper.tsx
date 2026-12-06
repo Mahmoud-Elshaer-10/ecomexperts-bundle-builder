@@ -1,0 +1,47 @@
+import { assetUrl } from './ui'
+import styles from './QuantityStepper.module.css'
+
+interface QuantityStepperProps {
+  label: string
+  quantity: number
+  canDecrease: boolean
+  canIncrease: boolean
+  onChange: (delta: number) => void
+  appearance?: 'card' | 'review'
+}
+
+export function QuantityStepper({
+  label,
+  quantity,
+  canDecrease,
+  canIncrease,
+  onChange,
+  appearance = 'card',
+}: QuantityStepperProps) {
+  return (
+    <div
+      className={styles.stepper}
+      data-appearance={appearance}
+      role="group"
+      aria-label={`${label} quantity`}
+    >
+      <button
+        type="button"
+        aria-label={`Decrease ${label} quantity`}
+        disabled={!canDecrease}
+        onClick={() => onChange(-1)}
+      >
+        <img src={assetUrl(`assets/icons/${appearance}-decrease.svg`)} alt="" />
+      </button>
+      <span className={styles.quantity}>{quantity}</span>
+      <button
+        type="button"
+        aria-label={`Increase ${label} quantity`}
+        disabled={!canIncrease}
+        onClick={() => onChange(1)}
+      >
+        <img src={assetUrl(`assets/icons/${appearance}-increase.svg`)} alt="" />
+      </button>
+    </div>
+  )
+}

@@ -1,6 +1,6 @@
 # EcomExperts Bundle Builder
 
-Frontend take-home, Test ID 47807. Milestone 2 adds the catalog, original design assets, and bundle state and pricing logic to the React scaffold.
+Frontend take-home, Test ID 47807. The interactive builder includes four accordion steps, a responsive review panel, and synchronized variant quantities. Checkout and Save are disabled in Milestone 3.
 
 ## Local setup
 
@@ -14,7 +14,8 @@ Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and
 
 ## Design and pricing decisions
 
-- The primary desktop frame governs the two-column layout. The mobile reference guides stacking and spacing. Steps 2–4 extend the primary accordion and card patterns because their expanded states are incomplete.
+- The primary desktop frame governs the two-column layout. Frame 1736 is a separate desktop composition at the same 1440 px width. Its stacked review is a useful pattern when the available width falls below the 999 px needed for both panes and their gap. The mobile reference guides phone spacing. Steps 2–4 extend the primary accordion and card patterns because their expanded states are incomplete.
+- Cameras opens on first load at every width. Phone layouts use one card per row and 44 px quantity controls, so the expanded view is taller than the collapsed mobile reference.
 - The first Next button reads **Next: Choose your plan**, following the written order and the primary frame.
 - Wyze Cam Pan v3 uses the primary product card’s $34.98 sale price and $39.98 compare-at price per unit throughout. The reference review line and aggregate totals differ from the catalog-based calculations.
 - One-time hardware and shipping totals stay separate from recurring plan charges. The free shipping offer applies once to orders containing hardware. Its $5.99 reference price contributes to one-time savings. Financing retains its visual slot with an availability message and uses payment figures only when terms are supplied.
@@ -24,4 +25,4 @@ Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and
 ## Assets and typography
 
 - `public/assets/` contains the original PNGs and SVGs from the primary design. The v4 Grey and Black variants and Pan v3 Black use the supplied 48 × 48 variant art, which is lower resolution than the default hero images. Identical SVG exports share a local file.
-- Figma uses Gilroy and TT Norms Pro. The required weights are listed by commercial suppliers, and public repository redistribution permission has not been established. The prototype uses a system sans-serif stack and ships no font files. [Gilroy family](https://www.myfonts.com/collections/gilroy-font-radomir-tinkov/) · [TT Norms Pro licensing](https://typetype.org/licensing/)
+- Figma uses Gilroy and TT Norms Pro. The prototype self-hosts the Latin Manrope variable font with its copyright notice and SIL Open Font License 1.1. The bundled font and [license](public/assets/fonts/OFL-Manrope.txt) work in both development and static production. [Manrope upstream license](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt)

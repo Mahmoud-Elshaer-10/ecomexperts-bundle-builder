@@ -1,0 +1,60 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 20px minmax(20px, max-content) 20px;
+  align-items: center;
+  justify-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-block-size: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: #eef3f7;
+  cursor: pointer;
+}
+
+.stepper[data-appearance='review'] button {
+  background: var(--color-canvas);
+}
+
+.stepper button:enabled:hover {
+  border-color: var(--color-primary);
+  background: #f4f0ff;
+}
+
+.stepper button:disabled {
+  border-color: #e3e9f0;
+  background: #fafcff;
+  cursor: default;
+}
+
+.stepper button:disabled img {
+  opacity: 0.35;
+}
+
+.stepper img {
+  display: block;
+}
+
+.quantity {
+  min-inline-size: 16px;
+  text-align: center;
+}
+
+@media (max-width: 600px), (pointer: coarse) {
+  .stepper {
+    grid-template-columns: 44px minmax(18px, max-content) 44px;
+    gap: 3px;
+  }
+
+  .stepper button {
+    min-block-size: 44px;
+  }
+}

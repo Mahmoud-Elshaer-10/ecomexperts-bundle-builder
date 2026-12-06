@@ -1,0 +1,202 @@
+.accordion {
+  min-width: 0;
+}
+
+.step {
+  padding-top: 13px;
+}
+
+.open {
+  padding-top: 15px;
+  background: var(--color-panel);
+  border-radius: var(--radius-panel);
+}
+
+.stepLabel {
+  margin: 0;
+  padding: 0 15px 5px;
+  color: #484848;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.open .stepLabel {
+  font-size: 12px;
+}
+
+.heading {
+  margin: 0;
+}
+
+.headerButton {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 15px;
+  border: 0;
+  border-top: 1px solid #a2a2a2;
+  border-bottom: 1px solid #a2a2a2;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.open .headerButton {
+  min-height: 61px;
+  padding-bottom: 12px;
+  border-bottom: 0;
+}
+
+.headerButton:hover {
+  background: rgb(78 47 210 / 4%);
+}
+
+.headerButton:focus-visible,
+.next:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.stepIcon {
+  width: 26px;
+  height: 27px;
+  flex: none;
+  object-fit: contain;
+}
+
+.stepTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-step-title);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.selectedCount {
+  flex: none;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.chevron {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.panel {
+  box-sizing: border-box;
+  padding: 0 15px 20px;
+  text-align: center;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.cards {
+  display: flex;
+  container-type: inline-size;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  text-align: left;
+}
+
+.cards > * {
+  width: calc((100% - 15px) / 2);
+}
+
+@container (width < 590px) {
+  .cards > * {
+    width: 100%;
+  }
+}
+
+.next {
+  min-width: 242px;
+  min-height: 39px;
+  margin-top: 15px;
+  padding: 5px 24px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.next:hover {
+  background: rgb(78 47 210 / 7%);
+}
+
+@container (min-width: 700px) {
+  .step[data-step='cameras'] .cards > :nth-child(n + 3) {
+    min-height: 173px;
+  }
+
+  .step[data-step='cameras'] .cards > :nth-child(odd):last-child {
+    min-height: 166px;
+  }
+}
+
+@media (max-width: 600px) {
+  .step {
+    margin-bottom: 0;
+    padding-top: 8px;
+  }
+
+  .open {
+    border-radius: 0;
+  }
+
+  .stepLabel,
+  .open .stepLabel {
+    padding-bottom: 5px;
+    font-size: 9px;
+  }
+
+  .headerButton,
+  .open .headerButton {
+    min-height: 60px;
+    padding: 12px 15px;
+  }
+
+  .stepIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stepTitle {
+    font-size: 18px;
+  }
+
+  .selectedCount {
+    font-size: 12px;
+  }
+
+  .next {
+    min-width: 0;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .headerButton,
+  .open .headerButton {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+}

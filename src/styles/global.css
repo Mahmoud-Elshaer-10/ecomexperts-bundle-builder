@@ -1,5 +1,13 @@
 @import './tokens.css';
 
+@font-face {
+  font-family: Manrope;
+  src: url('/assets/fonts/manrope-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 :root {
   font-family: var(--font-family-sans);
   color: var(--color-text);
@@ -10,7 +18,22 @@ body {
   margin: 0;
 }
 
-main {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.catalog-status {
   margin: 2rem auto;
   max-width: 80rem;
   padding: 0 1rem;

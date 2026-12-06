@@ -1,0 +1,185 @@
+import { useRef } from 'react'
+import { REVIEW_GROUPS } from '../catalog/catalog'
+import { useBundle } from './BundleContext'
+import { QuantityStepper } from './QuantityStepper'
+import { selectPrices, selectReviewGroups } from './selectors'
+import { getQuantityLimit } from './state'
+import { assetUrl, formatMoney } from './ui'
+import styles from './ReviewPanel.module.css'
+
+export function ReviewPanel() {
+  const { catalog, state, dispatch } = useBundle()
+  const title = useRef<HTMLHeadingElement>(null)
+  const groups = selectReviewGroups(catalog, state)
+  const prices = selectPrices(catalog, state)
+
+  return (
+    <aside className={styles.panel} aria-labelledby="review-title">
+      <p className={styles.eyebrow}>Review</p>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          <h2 id="review-title" ref={title} tabIndex={-1}>
+            Your security system
+          </h2>
+          <p>
+            Review your personalized protection system designed to keep what
+            matters most safe.
+          </p>
+        </header>
+
+        {REVIEW_GROUPS.map((group) =>
+          groups[group].length > 0 ? (
+            <section key={group} className={styles.group}>
+              <h3>{group}</h3>
+              <ul className={styles.lines}>
+                {groups[group].map((line) => {
+                  const { product, variant, quantity, isRequired } = line
+                  const hasVariants = product.variants.length > 1
+                  const showVariant =
+                    hasVariants &&
+                    (variant.id !== product.defaultVariantId ||
+                      groups[group].some(
+                        (other) =>
+                          other.product.id === product.id &&
+                          other.variant.id !== variant.id,
+                      ))
+                  const label = hasVariants
+                    ? `${product.name} ${variant.label}`
+                    : product.name
+                  const monthly = product.billingCadence === 'monthly'
+
+                  return (
+                    <li key={variant.id} className={styles.line}>
+                      <div className={styles.item}>
+                        <span
+                          className={
+                            monthly ? styles.planIcon : styles.thumbnail
+                          }
+                        >
+                          <img src={assetUrl(variant.imagePath)} alt="" />
+                        </span>
+                        <span className={styles.itemName}>
+                          {product.id === 'cam-unlimited' ? (
+                            <span className={styles.planName}>
+                              Cam <span>Unlimited</span>
+                            </span>
+                          ) : (
+                            product.name
+                          )}
+                          {isRequired && ' (Required)'}
+                          {showVariant && (
+                            <span className={styles.variant}>
+                              {variant.label}
+                            </span>
+                          )}
+                        </span>
+                      </div>
+                      <QuantityStepper
+                        appearance="review"
+                        label={label}
+                        quantity={quantity}
+                        canDecrease={!isRequired && quantity > 0}
+                        canIncrease={
+                          !isRequired &&
+                          quantity < getQuantityLimit(product, variant)
+                        }
+                        onChange={(delta) => {
+                          if (delta < 0 && quantity === 1) {
+                            title.current?.focus({ preventScroll: true })
+                          }
+                          dispatch({
+                            type: 'change-quantity',
+                            variantId: variant.id,
+                            delta,
+                          })
+                        }}
+                      />
+                      <div className={styles.linePrice}>
+                        {line.compareAtCents > line.totalCents && (
+                          <span className={styles.comparePrice}>
+                            {formatMoney(line.compareAtCents)}
+                            {monthly && '/mo'}
+                          </span>
+                        )}
+                        <span className={styles.salePrice}>
+                          {line.totalCents === 0
+                            ? 'FREE'
+                            : formatMoney(line.totalCents)}
+                          {monthly && '/mo'}
+                        </span>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ) : null,
+        )}
+
+        {prices.shipping && (
+          <div className={styles.shipping}>
+            <div className={styles.item}>
+              <span className={styles.thumbnail}>
+                <img src={assetUrl('assets/icons/shipping.svg')} alt="" />
+              </span>
+              <span>Fast Shipping</span>
+            </div>
+            <div className={styles.linePrice}>
+              {prices.shipping.compareAtCents > prices.shipping.totalCents && (
+                <span className={styles.comparePrice}>
+                  {formatMoney(prices.shipping.compareAtCents)}
+                </span>
+              )}
+              <span className={styles.salePrice}>
+                {prices.shipping.totalCents === 0
+                  ? 'FREE'
+                  : formatMoney(prices.shipping.totalCents)}
+              </span>
+            </div>
+          </div>
+        )}
+
+        <div className={styles.summary}>
+          <img
+            className={styles.badge}
+            src={assetUrl('assets/badges/satisfaction-guarantee.png')}
+            alt="100% Wyze satisfaction guarantee"
+          />
+          <div className={styles.summaryValues}>
+            <span className={styles.financing}>
+              Financing details unavailable
+            </span>
+            <div className={styles.total} aria-live="polite" aria-atomic="true">
+              <span className={styles.totalLabel}>One-time total</span>
+              <span className={styles.totalAmounts}>
+                {prices.oneTime.compareAtCents > prices.oneTime.totalCents && (
+                  <span className={styles.compareTotal}>
+                    {formatMoney(prices.oneTime.compareAtCents)}
+                  </span>
+                )}
+                <strong>{formatMoney(prices.oneTime.totalCents)}</strong>
+              </span>
+            </div>
+            {prices.monthly.totalCents > 0 && (
+              <p className={styles.monthly}>
+                Plus {formatMoney(prices.monthly.totalCents)}/month
+              </p>
+            )}
+          </div>
+        </div>
+        {prices.oneTime.savingsCents > 0 && (
+          <p className={styles.savings}>
+            You’re saving {formatMoney(prices.oneTime.savingsCents)} on your
+            security bundle!
+          </p>
+        )}
+        <button className={styles.checkout} type="button" disabled>
+          Checkout
+        </button>
+        <button className={styles.save} type="button" disabled>
+          Save my system for later
+        </button>
+      </div>
+    </aside>
+  )
+}
