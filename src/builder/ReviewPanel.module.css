@@ -30,7 +30,7 @@
   margin: 0 0 5px;
   color: #1f1f1f;
   font-size: 22px;
-  font-weight: 600;
+  font-weight: var(--font-weight-heading);
   letter-spacing: 0.6px;
   line-height: 22px;
 }
@@ -278,7 +278,7 @@
   color: white;
   font: inherit;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 650;
   line-height: 22px;
 }
 

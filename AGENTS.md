@@ -26,6 +26,11 @@
 - Preserve natural text wrapping and content-driven responsive layouts. Absence of horizontal overflow alone does not establish responsive correctness.
 - Keep Manrope as the approved font alternative. Do not introduce unlicensed fonts.
 - Retrieve only the necessary Figma nodes and reuse existing verified measurements and assets.
+- Responsive layout decisions must be based on viewport dimensions, container dimensions, and available content space.
+- Do not introduce input-modality-dependent changes to layout, dimensions, spacing, or alignment.
+- Preserve normal hover, focus, and keyboard interaction states.
+- Accessibility enhancements must not compromise Figma fidelity or introduce unnecessary visual differences.
+- When verifying visual changes, ensure equivalent layout geometry across fine and coarse pointer modes at the same viewport dimensions and application state.
 
 ## Development and Quality Checks
 
