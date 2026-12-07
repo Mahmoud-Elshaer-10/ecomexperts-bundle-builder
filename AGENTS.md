@@ -74,8 +74,16 @@ The GitHub Actions workflow is configured to run lint, formatting, type checking
 
 ## Git and Pull Requests
 
-- Do not commit, push, create remote repositories, or deploy without explicit owner approval.
+- Start every implementation task on `main` and synchronize it with `origin/main` using a fast-forward-only pull.
+- Create a descriptive `feature/`, `fix/`, or `chore/` branch before editing files.
+- Implement and verify the requested changes, then present the work and verification results for owner review.
+- After the owner approves the implementation, autonomously commit and push the task branch and open a ready-for-review pull request targeting `main`.
 - Use imperative commit subjects with the existing `feat:`, `fix:`, or `chore:` prefixes.
-- Describe changes and verification in pull requests, link relevant references when available, and include screenshots for visual changes.
+- Describe the implementation, verification results, and relevant limitations in the pull request. Link relevant references when available and include screenshots for visual changes.
+- Monitor GitHub Actions for the pull request and report the results.
+- The owner performs final GitHub review and merges pull requests. Never merge a pull request or push directly to `main`.
+- After the owner merges, synchronize local `main` with a fast-forward-only pull. Verify the task branch is fully merged before safely deleting its local and remote branches.
+- Force pushes and destructive Git operations require explicit owner approval.
+- Creating remote repositories or deploying requires explicit owner approval.
 - Check the 1440 px desktop and 390 px mobile references when making relevant visual changes.
 - Check the 928 px and 320 px layouts when changing responsive styles.
