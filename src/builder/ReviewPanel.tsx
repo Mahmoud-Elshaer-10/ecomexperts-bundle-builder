@@ -109,7 +109,14 @@ export function ReviewPanel() {
                               {product.name}
                             </span>
                           )}
-                          {isRequired && ' (Required)'}
+                          {isRequired && (
+                            <>
+                              {' '}
+                              <span className={styles.required}>
+                                (Required)
+                              </span>
+                            </>
+                          )}
                           {showVariant && (
                             <span className={styles.variant}>
                               {variant.label}

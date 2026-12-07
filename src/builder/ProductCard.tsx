@@ -28,7 +28,14 @@ export function ProductCard({ product }: { product: Product }) {
       className={`${styles.card} ${isSelected ? styles.selected : ''}`}
       data-selected={isSelected}
     >
-      {product.badge && <span className={styles.badge}>{product.badge}</span>}
+      {product.badge && (
+        <span
+          className={styles.badge}
+          data-savings={product.badge.startsWith('Save ') || undefined}
+        >
+          {product.badge}
+        </span>
+      )}
       <div className={styles.imageContainer}>
         <img
           alt=""
