@@ -1,6 +1,6 @@
 # EcomExperts Bundle Builder
 
-Frontend take-home, Test ID 47807. The interactive builder includes four accordion steps, a responsive review panel, synchronized variant quantities, and a way to save the system for later. Checkout confirms the current configuration in the review panel when the bundle contains a valid selection.
+Frontend take-home. The interactive builder includes four accordion steps, a responsive review panel, synchronized variant quantities, and a way to save the system for later. Checkout confirms the current configuration in the review panel when the bundle contains a valid selection.
 
 ## Local setup
 
@@ -35,7 +35,7 @@ Playwright starts and stops a preview server for the production build on port 41
 - Collapsed accordion steps use downward chevrons. The active color variant stays highlighted independently of its quantity, so the selected chip can differ from the sample artwork.
 - The first Next button reads **Next: Choose your plan**, following the written order and the primary frame.
 - Wyze Cam Pan v3 uses the primary product card’s $34.98 sale price and $39.98 compare-at price per unit throughout. The reference review line and aggregate totals differ from the catalog-based calculations.
-- One-time hardware and shipping totals stay separate from recurring plan charges. The free shipping offer applies once to orders containing hardware. Its $5.99 reference price contributes to one-time savings. Financing retains its visual slot with an availability message and uses payment figures only when terms are supplied.
+- One-time hardware and shipping totals stay separate from recurring plan charges. The free shipping offer applies once to orders containing hardware. Its $5.99 reference price contributes to one-time savings. The prototype displays **Financing details unavailable** in the review panel.
 - Cam Unlimited is an optional single subscription. One free Sense Hub is included and counted as a selected product while a Motion Sensor is selected. The last sensor removal also removes the included hub.
 - Color variants share the unit prices shown on their product cards. The doorbell has a single variant because the take-home design shows a single option. Hardware quantities are capped at 99 per variant (the included hub is capped at one).
 
