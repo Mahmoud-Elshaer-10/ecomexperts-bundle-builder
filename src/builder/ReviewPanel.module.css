@@ -21,6 +21,11 @@
   margin-inline: auto;
 }
 
+.content {
+  --review-price-column: 54px;
+  --review-price-gap: 5px;
+}
+
 .header {
   padding-bottom: 9px;
   border-bottom: 1px solid var(--color-border);
@@ -37,7 +42,7 @@
 
 .header p {
   margin: 0;
-  color: #484848;
+  color: rgb(31 31 31 / 75%);
   font-size: 14px;
   line-height: 1.3;
   letter-spacing: 0.6px;
@@ -97,6 +102,7 @@
 }
 
 .planItem {
+  align-self: start;
   gap: 3px;
 }
 
@@ -107,9 +113,16 @@
   overflow-wrap: break-word;
 }
 
+.productName,
 .planName {
+  font-weight: 500;
+}
+
+.planName {
+  display: block;
+  color: #000;
   font-size: 16px;
-  font-weight: 700;
+  line-height: 1;
   letter-spacing: -0.002em;
 }
 
@@ -140,6 +153,21 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+}
+
+.thumbnail img[src$='/wyze-sense-motion-sensor.png'] {
+  width: 76%;
+  height: 76%;
+}
+
+.thumbnail:has(img[src$='/wyze-sense-hub.png']) {
+  height: 40px;
+}
+
+.thumbnail img[src$='/wyze-sense-hub.png'] {
+  width: 83.333%;
+  height: 83.333%;
+  object-fit: fill;
 }
 
 .planIcon {
@@ -191,8 +219,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 0 8px;
+  padding: 15px 0 10px;
   font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.005em;
 }
 
 .summary {
@@ -201,6 +231,10 @@
   justify-content: space-between;
   gap: 10px;
   padding: 4px 0 8px;
+}
+
+.shipping + .summary {
+  padding-block-start: 0;
 }
 
 .badge {
@@ -215,17 +249,18 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
+  padding-block-start: 10px;
   text-align: right;
 }
 
 .financing {
   border-radius: 3px;
   background: var(--color-primary);
-  padding: 5px 8px;
+  padding: 2px 8px;
   color: white;
-  font-size: 10px;
-  line-height: 8px;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: -0.05em;
 }
 
 .total {
@@ -233,13 +268,13 @@
   max-inline-size: 100%;
   flex-direction: column;
   align-items: flex-end;
-  gap: 3px;
 }
 
 .totalLabel,
 .monthly {
   color: var(--color-text-muted);
   font-size: 11px;
+  line-height: 12px;
 }
 
 .totalAmounts {
@@ -253,12 +288,14 @@
 .compareTotal {
   font-size: 18px;
   line-height: 20px;
+  letter-spacing: 0.0025em;
 }
 
 .total strong {
   color: var(--color-primary);
   font-size: 24px;
   line-height: 32px;
+  letter-spacing: -0.00125em;
 }
 
 .monthly {
@@ -269,10 +306,11 @@
 
 .savings {
   margin: 0 0 4px;
-  color: var(--color-savings-text);
+  color: var(--color-savings);
   font-size: 12px;
   font-weight: 600;
   line-height: 12px;
+  letter-spacing: -0.056px;
   text-align: center;
 }
 
@@ -285,13 +323,14 @@
 
 .checkout {
   min-height: 48px;
+  padding: 13px 16px;
   cursor: pointer;
   border-radius: 4px;
   background: var(--color-primary);
   color: white;
   font: inherit;
   font-size: 17px;
-  font-weight: 650;
+  font-weight: 700;
   line-height: 22px;
 }
 
@@ -311,7 +350,8 @@
   font-family: inherit;
   font-size: 14px;
   font-style: italic;
-  line-height: 17px;
+  line-height: 1.2;
+  letter-spacing: -0.016px;
   text-decoration: underline;
 }
 
@@ -326,6 +366,7 @@
 @media (min-width: 1200px) {
   .panel {
     padding-inline-end: 29px;
+    border-end-start-radius: 0;
   }
 
   .eyebrow {
@@ -339,9 +380,18 @@
     padding-bottom: 29px;
   }
 
+  .content {
+    --review-price-column: 48px;
+    --review-price-gap: 7px;
+  }
+
   .eyebrow {
     margin-inline-start: -5px;
     font-size: 10px;
+  }
+
+  .header {
+    padding-bottom: 10px;
   }
 
   .header p {
@@ -375,7 +425,60 @@
 
   .save {
     font-size: 12px;
-    line-height: 14px;
+  }
+}
+
+@supports (grid-template-columns: subgrid) {
+  @container (width > 300px) {
+    /* Hardware rows share a price track that grows with the widest amount. */
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(
+          var(--review-price-column),
+          max-content
+        );
+    }
+
+    .content > *,
+    .group:not([data-review-group='Plan']) > * {
+      grid-column: 1 / -1;
+    }
+
+    .group:not([data-review-group='Plan']) {
+      display: grid;
+      grid-template-columns: subgrid;
+    }
+
+    .group:not([data-review-group='Plan']) :is(.lines, .line) {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    .group:not([data-review-group='Plan']) .line {
+      column-gap: 0;
+    }
+
+    .group:not([data-review-group='Plan']) .line > [data-appearance='review'] {
+      margin-inline-start: 10px;
+    }
+
+    .group:not([data-review-group='Plan']) .line > .linePrice {
+      padding-inline-start: var(--review-price-gap);
+    }
+  }
+}
+
+@container (min-width: 340px) {
+  .total {
+    flex-flow: row wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    column-gap: var(--space-compact);
+    margin-block-start: var(--space-compact);
+  }
+
+  .monthly {
+    margin-block-start: 4px;
   }
 }
 

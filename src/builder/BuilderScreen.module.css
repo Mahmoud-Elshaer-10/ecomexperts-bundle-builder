@@ -30,7 +30,7 @@
     grid-template-columns: minmax(620px, 768fr) minmax(350px, 399fr);
     gap: 29px;
     max-inline-size: none;
-    padding-block: 49px 50px;
+    padding-block: 49.375px 49.625px;
   }
 }
 

@@ -31,8 +31,8 @@ Playwright starts and stops a preview server for the production build on port 41
 ## Design and pricing decisions
 
 - The primary desktop frame governs the two-column layout. Frame 1736 is a separate desktop composition at the same 1440 px width. Its stacked review is a useful pattern when the available width falls below the 999 px needed for both panes and their gap. The mobile reference guides phone spacing. Steps 2–4 extend the primary accordion and card patterns because their expanded states are incomplete.
-- Cameras opens by default at every width, so the expanded view is taller than the collapsed mobile reference. Quantity buttons use 20 px visible surfaces centered in 24 px targets. Review rows reflow when their content needs more space.
-- The savings text uses a darker version of the reference color to preserve contrast on the blue panel.
+- Cameras opens by default at every width, so the expanded view is taller than the collapsed mobile reference. Quantity buttons use 20 px visible surfaces centered in 24 px targets. The camera cards share one enabled minus style where the sample shows conflicting treatments. Review rows reflow when their content needs more space.
+- Collapsed accordion steps use downward chevrons. The active color variant stays highlighted independently of its quantity, so the selected chip can differ from the sample artwork.
 - The first Next button reads **Next: Choose your plan**, following the written order and the primary frame.
 - Wyze Cam Pan v3 uses the primary product card’s $34.98 sale price and $39.98 compare-at price per unit throughout. The reference review line and aggregate totals differ from the catalog-based calculations.
 - One-time hardware and shipping totals stay separate from recurring plan charges. The free shipping offer applies once to orders containing hardware. Its $5.99 reference price contributes to one-time savings. Financing retains its visual slot with an availability message and uses payment figures only when terms are supplied.
@@ -48,4 +48,4 @@ A darker alternative (`#66707A`, 4.56:1) was considered, but the original color 
 ## Assets and typography
 
 - `public/assets/` contains the original PNGs and SVGs from the primary design. The v4 Grey and Black variants and Pan v3 Black use the supplied 48 × 48 variant art, which is lower resolution than the default hero images. Identical SVG exports share a local file.
-- Figma uses Gilroy and TT Norms Pro. The prototype self-hosts the Latin Manrope variable font with its copyright notice and SIL Open Font License 1.1. The bundled font and [license](public/assets/fonts/OFL-Manrope.txt) work in both development and static production. [Manrope upstream license](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt)
+- Figma uses Gilroy and TT Norms Pro. The prototype self-hosts Latin Manrope under the SIL Open Font License 1.1. Product descriptions, quantity values, and product names in the review use weight 500. Text wraps naturally in Manrope. The 207 px Battery Cam Pro description wraps to four lines at 1440 px, and the Cam Unlimited description wraps to two lines at 390 px. The bundled font and [license](public/assets/fonts/OFL-Manrope.txt) work in both development and static production. [Manrope upstream license](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt)
