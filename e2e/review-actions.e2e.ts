@@ -88,6 +88,38 @@ test('confirms a valid checkout and disables it after all selections are removed
   await expect(status).toBeEmpty()
 })
 
+test('keeps keyboard focus visible when removing a lower review row', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 667 })
+  await page.goto('/')
+  const review = page.getByRole('complementary', {
+    name: 'Your security system',
+  })
+  const heading = review.getByRole('heading', {
+    name: 'Your security system',
+  })
+  const decrease = review.getByRole('button', {
+    name: 'Decrease Wyze MicroSD Card (256GB) quantity',
+  })
+
+  await decrease.click()
+  await decrease.scrollIntoViewIfNeeded()
+  await decrease.focus()
+  await expect(decrease).toBeFocused()
+  const headingBefore = await heading.boundingBox()
+  expect(headingBefore).not.toBeNull()
+  expect(headingBefore!.y + headingBefore!.height).toBeLessThan(0)
+
+  await page.keyboard.press('Enter')
+  await expect(decrease).toHaveCount(0)
+  await expect(heading).toBeFocused()
+  const headingAfter = await heading.boundingBox()
+  expect(headingAfter).not.toBeNull()
+  expect(headingAfter!.y).toBeGreaterThanOrEqual(0)
+  expect(headingAfter!.y + headingAfter!.height).toBeLessThanOrEqual(667)
+})
+
 test.describe('mobile', () => {
   test.use({
     viewport: { width: 390, height: 844 },
