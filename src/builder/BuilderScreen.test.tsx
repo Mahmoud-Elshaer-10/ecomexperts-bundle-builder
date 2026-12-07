@@ -36,6 +36,57 @@ function quantityButton(scope: HTMLElement, name: string) {
 }
 
 describe('builder and review', () => {
+  it('uses the catalog plan name in both the product card and review', () => {
+    const renamedCatalog = structuredClone(catalog)
+    const plan = renamedCatalog.products.find(
+      (product) => product.id === 'cam-unlimited',
+    )!
+    plan.name = 'Secure Complete Plus'
+
+    render(
+      <BundleProvider catalog={renamedCatalog}>
+        <BuilderScreen />
+      </BundleProvider>,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Choose your plan' }))
+    expect(
+      within(card('Secure Complete Plus')).getByRole('heading', {
+        name: 'Secure Complete Plus',
+      }),
+    ).toBeVisible()
+    const reviewRow = review()
+      .getByRole('group', { name: 'Secure Complete Plus quantity' })
+      .closest('li')
+    expect(reviewRow).toBeVisible()
+    expect(reviewRow).toHaveTextContent('Secure Complete Plus')
+    expect(reviewRow).not.toHaveTextContent('Cam Unlimited')
+  })
+
+  it('identifies original and payable prices for review items, shipping, and totals', () => {
+    renderBuilder()
+    const reviewPanel = review()
+    const cameraRow = reviewPanel
+      .getByRole('group', { name: 'Wyze Cam v4 White quantity' })
+      .closest('li')!
+    const planRow = reviewPanel
+      .getByRole('group', { name: 'Cam Unlimited quantity' })
+      .closest('li')!
+    const shipping = reviewPanel
+      .getByText('Fast Shipping')
+      .closest('div')!.parentElement!
+    const total = reviewPanel.getByText('One-time total').parentElement!
+
+    expect(cameraRow).toHaveTextContent('Original price $35.98')
+    expect(cameraRow).toHaveTextContent('Current price $27.98')
+    expect(planRow).toHaveTextContent('Original price $12.99/mo')
+    expect(planRow).toHaveTextContent('Current price $9.99/mo')
+    expect(shipping).toHaveTextContent('Original price $5.99')
+    expect(shipping).toHaveTextContent('Current price FREE')
+    expect(total).toHaveTextContent('Original total $253.79')
+    expect(total).toHaveTextContent('Current total $199.88')
+  })
+
   it('confirms checkout without changing the current bundle or saved snapshot', () => {
     renderBuilder()
     fireEvent.click(

@@ -4,7 +4,7 @@ Frontend take-home, Test ID 47807. The interactive builder includes four accordi
 
 ## Local setup
 
-Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` to start Vite and JSON Server together. Vite proxies `/api/catalog` to JSON Server's `/catalog` resource. API failures surface a retryable error in the app.
+Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` to start Vite and a read-only JSON Server together. Vite proxies `/api/catalog` to JSON Server's `/catalog` resource. API failures surface a retryable error in the app.
 
 Run `npm run build` to produce `dist/` and `npm run preview` to serve it locally. The production build includes the catalog from `data/db.json` and works on a static host without an API server. Both modes use the same validation logic and catalog source.
 

@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { assetUrl } from './ui'
 import styles from './QuantityStepper.module.css'
 
@@ -6,7 +7,7 @@ interface QuantityStepperProps {
   quantity: number
   canDecrease: boolean
   canIncrease: boolean
-  onChange: (delta: number) => void
+  onChange: (delta: number, event: MouseEvent<HTMLButtonElement>) => void
   appearance?: 'card' | 'review'
 }
 
@@ -29,7 +30,7 @@ export function QuantityStepper({
         type="button"
         aria-label={`Decrease ${label} quantity`}
         disabled={!canDecrease}
-        onClick={() => onChange(-1)}
+        onClick={(event) => onChange(-1, event)}
       >
         <span className={styles.surface}>
           <img
@@ -43,7 +44,7 @@ export function QuantityStepper({
         type="button"
         aria-label={`Increase ${label} quantity`}
         disabled={!canIncrease}
-        onClick={() => onChange(1)}
+        onClick={(event) => onChange(1, event)}
       >
         <span className={styles.surface}>
           <img

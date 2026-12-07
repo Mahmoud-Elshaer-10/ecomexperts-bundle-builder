@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
-    "dev:api": "json-server --watch data/db.json --host 127.0.0.1 --port 3001",
+    "dev:api": "json-server --watch data/db.json --host 127.0.0.1 --port 3001 --read-only",
     "dev:web": "vite",
     "build": "vite build",
     "preview": "vite preview",

@@ -8,6 +8,23 @@ import type { BundleState } from './state'
 import { assetUrl, formatMoney } from './ui'
 import styles from './ReviewPanel.module.css'
 
+function PlanName({ name }: { name: string }) {
+  const space = name.indexOf(' ')
+
+  return (
+    <span className={styles.planName}>
+      {space === -1 ? (
+        name
+      ) : (
+        <>
+          {name.slice(0, space + 1)}
+          <span>{name.slice(space + 1)}</span>
+        </>
+      )}
+    </span>
+  )
+}
+
 export function ReviewPanel() {
   const { catalog, state, dispatch, save } = useBundle()
   const [feedback, setFeedback] = useState<{
@@ -17,6 +34,8 @@ export function ReviewPanel() {
   const title = useRef<HTMLHeadingElement>(null)
   const groups = selectReviewGroups(catalog, state)
   const prices = selectPrices(catalog, state)
+  const hasShippingDiscount = (prices.shipping?.savingsCents ?? 0) > 0
+  const hasOneTimeDiscount = prices.oneTime.savingsCents > 0
   const canCheckout = Object.values(groups).some((lines) =>
     lines.some((line) => !line.isRequired),
   )
@@ -59,6 +78,7 @@ export function ReviewPanel() {
                     ? `${product.name} ${variant.label}`
                     : product.name
                   const monthly = product.billingCadence === 'monthly'
+                  const hasDiscount = line.compareAtCents > line.totalCents
 
                   return (
                     <li key={variant.id} className={styles.line}>
@@ -71,10 +91,8 @@ export function ReviewPanel() {
                           <img src={assetUrl(variant.imagePath)} alt="" />
                         </span>
                         <span className={styles.itemName}>
-                          {product.id === 'cam-unlimited' ? (
-                            <span className={styles.planName}>
-                              Cam <span>Unlimited</span>
-                            </span>
+                          {monthly ? (
+                            <PlanName name={product.name} />
                           ) : (
                             product.name
                           )}
@@ -95,9 +113,11 @@ export function ReviewPanel() {
                           !isRequired &&
                           quantity < getQuantityLimit(product, variant)
                         }
-                        onChange={(delta) => {
+                        onChange={(delta, event) => {
                           if (delta < 0 && quantity === 1) {
-                            title.current?.focus({ preventScroll: true })
+                            title.current?.focus({
+                              preventScroll: event.detail > 0,
+                            })
                           }
                           dispatch({
                             type: 'change-quantity',
@@ -107,17 +127,29 @@ export function ReviewPanel() {
                         }}
                       />
                       <div className={styles.linePrice}>
-                        {line.compareAtCents > line.totalCents && (
+                        {hasDiscount && (
                           <span className={styles.comparePrice}>
-                            {formatMoney(line.compareAtCents)}
-                            {monthly && '/mo'}
+                            <span className={styles.visuallyHidden}>
+                              Original price{' '}
+                            </span>
+                            <span>
+                              {formatMoney(line.compareAtCents)}
+                              {monthly && '/mo'}
+                            </span>
                           </span>
                         )}
                         <span className={styles.salePrice}>
-                          {line.totalCents === 0
-                            ? 'FREE'
-                            : formatMoney(line.totalCents)}
-                          {monthly && '/mo'}
+                          {hasDiscount && (
+                            <span className={styles.visuallyHidden}>
+                              Current price{' '}
+                            </span>
+                          )}
+                          <span>
+                            {line.totalCents === 0
+                              ? 'FREE'
+                              : formatMoney(line.totalCents)}
+                            {monthly && '/mo'}
+                          </span>
                         </span>
                       </div>
                     </li>
@@ -137,15 +169,21 @@ export function ReviewPanel() {
               <span>Fast Shipping</span>
             </div>
             <div className={styles.linePrice}>
-              {prices.shipping.compareAtCents > prices.shipping.totalCents && (
+              {hasShippingDiscount && (
                 <span className={styles.comparePrice}>
-                  {formatMoney(prices.shipping.compareAtCents)}
+                  <span className={styles.visuallyHidden}>Original price </span>
+                  <span>{formatMoney(prices.shipping.compareAtCents)}</span>
                 </span>
               )}
               <span className={styles.salePrice}>
-                {prices.shipping.totalCents === 0
-                  ? 'FREE'
-                  : formatMoney(prices.shipping.totalCents)}
+                {hasShippingDiscount && (
+                  <span className={styles.visuallyHidden}>Current price </span>
+                )}
+                <span>
+                  {prices.shipping.totalCents === 0
+                    ? 'FREE'
+                    : formatMoney(prices.shipping.totalCents)}
+                </span>
               </span>
             </div>
           </div>
@@ -164,12 +202,22 @@ export function ReviewPanel() {
             <div className={styles.total} aria-live="polite" aria-atomic="true">
               <span className={styles.totalLabel}>One-time total</span>
               <span className={styles.totalAmounts}>
-                {prices.oneTime.compareAtCents > prices.oneTime.totalCents && (
+                {hasOneTimeDiscount && (
                   <span className={styles.compareTotal}>
-                    {formatMoney(prices.oneTime.compareAtCents)}
+                    <span className={styles.visuallyHidden}>
+                      Original total{' '}
+                    </span>
+                    <span>{formatMoney(prices.oneTime.compareAtCents)}</span>
                   </span>
                 )}
-                <strong>{formatMoney(prices.oneTime.totalCents)}</strong>
+                <strong>
+                  {hasOneTimeDiscount && (
+                    <span className={styles.visuallyHidden}>
+                      Current total{' '}
+                    </span>
+                  )}
+                  <span>{formatMoney(prices.oneTime.totalCents)}</span>
+                </strong>
               </span>
             </div>
             {prices.monthly.totalCents > 0 && (
