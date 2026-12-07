@@ -32,12 +32,18 @@ Playwright starts and stops a preview server for the production build on port 41
 
 - The primary desktop frame governs the two-column layout. Frame 1736 is a separate desktop composition at the same 1440 px width. Its stacked review is a useful pattern when the available width falls below the 999 px needed for both panes and their gap. The mobile reference guides phone spacing. Steps 2–4 extend the primary accordion and card patterns because their expanded states are incomplete.
 - Cameras opens by default at every width, so the expanded view is taller than the collapsed mobile reference. Quantity buttons use 20 px visible surfaces centered in 24 px targets. Review rows reflow when their content needs more space.
-- Review category labels and savings text use darker versions of the reference colors to preserve text contrast on the blue panel.
+- The savings text uses a darker version of the reference color to preserve contrast on the blue panel.
 - The first Next button reads **Next: Choose your plan**, following the written order and the primary frame.
 - Wyze Cam Pan v3 uses the primary product card’s $34.98 sale price and $39.98 compare-at price per unit throughout. The reference review line and aggregate totals differ from the catalog-based calculations.
 - One-time hardware and shipping totals stay separate from recurring plan charges. The free shipping offer applies once to orders containing hardware. Its $5.99 reference price contributes to one-time savings. Financing retains its visual slot with an availability message and uses payment figures only when terms are supplied.
 - Cam Unlimited is an optional single subscription. One free Sense Hub is included and counted as a selected product while a Motion Sensor is selected. The last sensor removal also removes the included hub.
 - Color variants share the unit prices shown on their product cards. The doorbell has a single variant because the take-home design shows a single option. Hardware quantities are capped at 99 per variant (the included hub is capped at one).
+
+**Color contrast and design fidelity**
+
+The original Figma comparison-price color (`#6F7882`) produces a contrast ratio of approximately 4.05:1 against the review panel background (`#EDF4FF`), below the WCAG AA recommendation of 4.5:1 for normal text.
+
+A darker alternative (`#66707A`, 4.56:1) was considered, but the original color was intentionally retained to honor the assignment's explicit design fidelity requirement.
 
 ## Assets and typography
 

@@ -49,7 +49,7 @@ describe('builder and review', () => {
       </BundleProvider>,
     )
 
-    fireEvent.click(screen.getByRole('button', { name: 'Choose your plan' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Choose your plan/ }))
     expect(
       within(card('Secure Complete Plus')).getByRole('heading', {
         name: 'Secure Complete Plus',
@@ -302,7 +302,7 @@ describe('builder and review', () => {
     renderBuilder()
 
     const cameras = screen.getByRole('button', { name: /choose your cameras/i })
-    const plan = screen.getByRole('button', { name: 'Choose your plan' })
+    const plan = screen.getByRole('button', { name: /^Choose your plan/ })
     cameras.focus()
     fireEvent.keyDown(cameras, { key: 'ArrowDown' })
     expect(plan).toHaveFocus()
@@ -311,7 +311,7 @@ describe('builder and review', () => {
 
     fireEvent.keyDown(plan, { key: 'End' })
     const protection = screen.getByRole('button', {
-      name: 'Add extra protection',
+      name: /^Add extra protection/,
     })
     expect(protection).toHaveFocus()
     fireEvent.keyDown(protection, { key: 'ArrowDown' })
@@ -436,7 +436,9 @@ describe('builder and review', () => {
     const hubIncrease = 'Increase Wyze Sense Hub quantity'
     expect(review().getByRole('button', { name: hubDecrease })).toBeDisabled()
     expect(review().getByRole('button', { name: hubIncrease })).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: 'Choose your sensors' }))
+    fireEvent.click(
+      screen.getByRole('button', { name: /^Choose your sensors/ }),
+    )
 
     const hub = card('Wyze Sense Hub')
     const sensor = card('Wyze Sense Motion Sensor')
@@ -468,7 +470,7 @@ describe('builder and review', () => {
     expect(review().queryByText(/\$9.99\/month/)).not.toBeInTheDocument()
     expect(review().getByText('$199.88')).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Choose your plan' }))
+    fireEvent.click(screen.getByRole('button', { name: /^Choose your plan/ }))
     const plan = card('Cam Unlimited')
     fireEvent.click(quantityButton(plan, increase))
     expect(quantityButton(plan, increase)).toBeDisabled()

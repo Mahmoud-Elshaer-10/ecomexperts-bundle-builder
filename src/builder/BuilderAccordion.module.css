@@ -101,13 +101,24 @@
   line-height: 1;
 }
 
-.selectedCount {
+.headerDetails {
+  display: flex;
   flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.selectedCount {
+  display: none;
   color: var(--color-primary);
   font-size: 14px;
   font-weight: 500;
   line-height: 16px;
   white-space: nowrap;
+}
+
+.open .selectedCount {
+  display: block;
 }
 
 .chevron {
@@ -222,8 +233,12 @@
     font-size: 18px;
   }
 
+  .headerDetails {
+    gap: 4px;
+  }
+
   .selectedCount {
-    font-size: 12px;
+    display: block;
   }
 
   .next {

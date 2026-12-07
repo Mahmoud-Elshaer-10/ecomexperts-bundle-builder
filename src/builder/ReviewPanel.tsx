@@ -61,7 +61,18 @@ export function ReviewPanel() {
               className={styles.group}
               data-review-group={group}
             >
-              <h3>{group}</h3>
+              <h3>
+                {group === 'Plan' ? (
+                  <>
+                    <span className={styles.desktopPlanLabel}>{group}</span>
+                    <span className={styles.mobilePlanLabel}>
+                      Home Monitoring Plan
+                    </span>
+                  </>
+                ) : (
+                  group
+                )}
+              </h3>
               <ul className={styles.lines}>
                 {groups[group].map((line) => {
                   const { product, variant, quantity, isRequired } = line
