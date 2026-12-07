@@ -127,6 +127,29 @@ test.describe('mobile', () => {
     hasTouch: true,
   })
 
+  test('keeps selected-product counts visible on collapsed steps', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const cameras = page.getByRole('button', {
+      name: 'Choose your cameras 2 selected',
+    })
+    await expect(cameras).toHaveAttribute('aria-expanded', 'true')
+    await cameras.tap()
+
+    for (const [title, count] of [
+      ['Choose your cameras', 2],
+      ['Choose your plan', 1],
+      ['Choose your sensors', 2],
+      ['Add extra protection', 1],
+    ] as const) {
+      const summary = `${count} selected`
+      const header = page.getByRole('button', { name: `${title} ${summary}` })
+      await expect(header).toHaveAttribute('aria-expanded', 'false')
+      await expect(header.getByText(summary, { exact: true })).toBeVisible()
+    }
+  })
+
   test('supports touch controls without horizontal overflow', async ({
     page,
   }) => {

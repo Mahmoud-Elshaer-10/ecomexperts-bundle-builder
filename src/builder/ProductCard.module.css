@@ -57,6 +57,7 @@
 
 .name {
   margin: 0;
+  color: #1f1f1f;
   font-size: 16px;
   font-weight: var(--font-weight-heading);
   letter-spacing: 0.6px;

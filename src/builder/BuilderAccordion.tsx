@@ -75,16 +75,16 @@ export function BuilderAccordion() {
                   src={assetUrl(`assets/icons/${details.icon}`)}
                 />
                 <span className={styles.stepTitle}>{details.title}</span>
-                {isOpen && (
+                <span className={styles.headerDetails}>
                   <span className={styles.selectedCount}>{count} selected</span>
-                )}
-                <img
-                  alt=""
-                  className={styles.chevron}
-                  src={assetUrl(
-                    `assets/icons/chevron-${isOpen ? 'up' : 'down'}.svg`,
-                  )}
-                />
+                  <img
+                    alt=""
+                    className={styles.chevron}
+                    src={assetUrl(
+                      `assets/icons/chevron-${isOpen ? 'up' : 'down'}.svg`,
+                    )}
+                  />
+                </span>
               </button>
             </h2>
             <div
