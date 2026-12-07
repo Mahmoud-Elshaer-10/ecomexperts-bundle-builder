@@ -14,7 +14,19 @@ Run `npm run build` to produce `dist/` and `npm run preview` to serve it locally
 
 ## Quality checks
 
-Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and `npm run build` locally. GitHub Actions runs the same checks on pushes and pull requests. Playwright will cover the first complete builder flow once the catalog and interactions are available.
+Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and `npm run build` locally. GitHub Actions runs these checks and the Chromium end-to-end suite on pushes and pull requests.
+
+## End-to-end tests
+
+After `npm ci`, install the Chromium headless shell once, then build the app and run Playwright.
+
+```sh
+npx playwright install --only-shell chromium
+npm run build
+npm run test:e2e
+```
+
+Playwright starts and stops a preview server for the production build on port 4173. Rebuild after changing app code. Each test starts with an isolated browser context and empty storage. The suite includes desktop journeys and an emulated mobile viewport. The HTML report is written to `playwright-report/`, and failure traces and screenshots go to `test-results/`.
 
 ## Design and pricing decisions
 
