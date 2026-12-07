@@ -14,7 +14,7 @@ Run `npm run build` to produce `dist/` and `npm run preview` to serve it locally
 
 ## Quality checks
 
-Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and `npm run build` locally. GitHub Actions runs these checks and the Chromium end-to-end suite on pushes and pull requests.
+Run `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, and `npm run build` locally. GitHub Actions runs these checks and the Chromium end-to-end suite on pushes to `main` and pull requests targeting `main`.
 
 ## End-to-end tests
 

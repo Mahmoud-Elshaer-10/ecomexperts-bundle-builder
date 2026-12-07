@@ -46,7 +46,7 @@ Use Node.js 24 and install from the npm lockfile with `npm ci`.
 - `npm test` runs Vitest once.
 - `npm run test:watch` runs Vitest in watch mode.
 
-The GitHub Actions workflow is configured to run lint, formatting, type checking, tests, and production build checks on pushes and pull requests.
+GitHub Actions runs lint, formatting, type checking, Vitest, the production build, and Chromium end-to-end tests on pushes to `main` and pull requests targeting `main`.
 
 ## Coding and Testing
 
