@@ -105,7 +105,9 @@ export function ReviewPanel() {
                           {monthly ? (
                             <PlanName name={product.name} />
                           ) : (
-                            product.name
+                            <span className={styles.productName}>
+                              {product.name}
+                            </span>
                           )}
                           {isRequired && ' (Required)'}
                           {showVariant && (
@@ -240,8 +242,8 @@ export function ReviewPanel() {
         </div>
         {prices.oneTime.savingsCents > 0 && (
           <p className={styles.savings}>
-            You’re saving {formatMoney(prices.oneTime.savingsCents)} on your
-            security bundle!
+            Congrats! You’re saving {formatMoney(prices.oneTime.savingsCents)}{' '}
+            on your security bundle!
           </p>
         )}
         <button

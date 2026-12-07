@@ -38,7 +38,7 @@
   min-height: 66px;
   align-items: center;
   gap: 8px;
-  padding: 16px 15px;
+  padding: 20px 15px;
   border: 0;
   background: transparent;
   color: var(--color-text);
@@ -50,8 +50,8 @@
 .headerButton::after {
   position: absolute;
   inset-inline: 0;
-  block-size: 1px;
-  background: rgb(31 31 31 / 50%);
+  block-size: 0.5px;
+  background: #1f1f1f;
   content: '';
   pointer-events: none;
 }
@@ -93,6 +93,11 @@
   object-fit: contain;
 }
 
+.step[data-step='protection'] .stepIcon {
+  height: 26px;
+  object-fit: scale-down;
+}
+
 .stepTitle {
   flex: 1;
   min-width: 0;
@@ -105,7 +110,7 @@
   display: flex;
   flex: none;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .selectedCount {
@@ -190,6 +195,16 @@
   }
 }
 
+@container builder-layout (min-width: 999px) {
+  .step[data-step='cameras'] .next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 24px;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 600px) {
   .step {
     margin-bottom: 0;
@@ -227,14 +242,15 @@
 
   .step[data-step='plan'] .stepIcon {
     width: 24px;
+    height: 25px;
+  }
+
+  .step[data-step='protection'] .stepIcon {
+    height: 20px;
   }
 
   .stepTitle {
     font-size: 18px;
-  }
-
-  .headerDetails {
-    gap: 4px;
   }
 
   .selectedCount {

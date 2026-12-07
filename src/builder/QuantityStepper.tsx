@@ -19,6 +19,11 @@ export function QuantityStepper({
   onChange,
   appearance = 'card',
 }: QuantityStepperProps) {
+  const decreaseIcon =
+    appearance === 'card' && canDecrease
+      ? 'card-decrease-alternate'
+      : `${appearance}-decrease`
+
   return (
     <div
       className={styles.stepper}
@@ -33,10 +38,7 @@ export function QuantityStepper({
         onClick={(event) => onChange(-1, event)}
       >
         <span className={styles.surface}>
-          <img
-            src={assetUrl(`assets/icons/${appearance}-decrease.svg`)}
-            alt=""
-          />
+          <img src={assetUrl(`assets/icons/${decreaseIcon}.svg`)} alt="" />
         </span>
       </button>
       <span className={styles.quantity}>{quantity}</span>
