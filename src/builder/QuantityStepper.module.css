@@ -3,7 +3,6 @@
   grid-template-columns: 24px 22px 24px;
   align-items: center;
   justify-items: center;
-  font-variant-numeric: tabular-nums;
   font-size: 16px;
   line-height: 20px;
 }
@@ -66,5 +65,5 @@
 
 .quantity {
   text-align: center;
-  font-weight: 500;
+  font-weight: 460;
 }

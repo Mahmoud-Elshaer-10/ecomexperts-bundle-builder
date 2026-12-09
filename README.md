@@ -6,6 +6,8 @@ Frontend take-home. The interactive builder includes four accordion steps, a res
 
 Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` to start Vite and a read-only JSON Server together. Vite proxies `/api/catalog` to JSON Server's `/catalog` resource. API failures surface a retryable error in the app.
 
+CSS source maps are enabled in development so browser DevTools can link styles back to their source files.
+
 Run `npm run build` to produce `dist/` and `npm run preview` to serve it locally. The production build includes the catalog from `data/db.json` and works on a static host without an API server. Both modes use the same validation logic and catalog source.
 
 ## Saving your system
@@ -48,6 +50,6 @@ A darker alternative (`#66707A`, 4.56:1) was considered, but the original color 
 ## Assets and typography
 
 - `public/assets/` contains the original PNGs and SVGs from the primary design. The v4 Grey and Black variants and Pan v3 Black use the supplied 48 × 48 variant art, which is lower resolution than the default hero images. Identical SVG exports share a local file.
-- Figma uses Gilroy and TT Norms Pro. The prototype self-hosts Latin Manrope under the SIL Open Font License 1.1 in both development and static production. [Bundled license](public/assets/fonts/OFL-Manrope.txt) · [Manrope upstream license](https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt)
-- Product descriptions, quantity values, review hardware names, the review introduction, and the `STEP`, `REVIEW`, and `(Required)` labels use Manrope at weight 500. Savings badges use 11.75 px at weight 500 to match the reference text width more closely. The two-color Cam Unlimited name in the review uses weight 700, and its current monthly price uses weight 600. Prices on the product cards use normal letter spacing.
-- At 1440 px, the Battery Cam Pro description uses 210 px to preserve the reference’s three-line wrap in Manrope. The Cam Unlimited product card description wraps to two lines at 390 px.
+- Outfit is the owner-approved substitute for Gilroy. In the manual glyph comparison, the owner marked three differences from Gilroy (`u`, `y`, and `1`). Checkout also uses Outfit in place of TT Norms Pro. Save uses a browser-synthesized italic from the upright Outfit face.
+- Development and the static build both serve the official Outfit variable font locally under the SIL Open Font License 1.1. [Bundled license](public/assets/fonts/OFL-Outfit.txt) · [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/outfit)
+- Adjusted weights and letter spacing bring Outfit closer to the saved Figma references. Both quantity steppers use Outfit's default numerals. The Battery Cam Pro description keeps its three-line wrap at 1440 px using the 205 px reference width. The Cam Unlimited product card description keeps its two-line wrap at 390 px.
