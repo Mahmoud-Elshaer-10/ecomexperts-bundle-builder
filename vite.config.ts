@@ -2,6 +2,9 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  css: {
+    devSourcemap: true,
+  },
   base: './',
   plugins: [react()],
   server: {

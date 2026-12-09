@@ -13,7 +13,7 @@
 - `src/builder/` contains the accordion, product cards, review panel, bundle reducer and selectors, and their tests. Keep variant quantities in the shared bundle state and derive totals from it.
 - `src/catalog/` validates and loads the canonical catalog in `data/db.json`. Development loads it through `/api/catalog`. The static production build bundles the same data and validation.
 - `src/styles/` holds shared tokens and global CSS.
-- Store local images, icons, and licensed fonts in `public/assets/`. Keep the Manrope license with the font and use local paths for Figma assets.
+- Store local images, icons, and licensed fonts in `public/assets/`. Keep the Outfit license with the font and use local paths for Figma assets.
 
 ## Design Fidelity and Responsive Behavior
 
@@ -24,7 +24,7 @@
 - Do not rely solely on subjective screenshot comparisons or claims that the implementation looks close.
 - Preserve the original visual dimensions of controls where practical. Distinguish visible button surfaces from interactive hit areas.
 - Preserve natural text wrapping and content-driven responsive layouts. Absence of horizontal overflow alone does not establish responsive correctness.
-- Keep Manrope as the approved font alternative. Do not introduce unlicensed fonts.
+- Keep Outfit as the approved font alternative. Do not introduce unlicensed fonts.
 - Retrieve only the necessary Figma nodes and reuse existing verified measurements and assets.
 - Responsive layout decisions must be based on viewport dimensions, container dimensions, and available content space.
 - Do not introduce input-modality-dependent changes to layout, dimensions, spacing, or alignment.

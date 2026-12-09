@@ -11,12 +11,12 @@
   --color-savings: #0aa288;
 
   --font-family-sans:
-    Manrope, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    Outfit, 'Century Gothic', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
   --font-size-caption: 0.75rem;
   --font-size-body: 0.875rem;
   --font-size-step-title: 1.375rem;
   --font-size-total: 1.5rem;
-  --font-weight-heading: 650;
+  --font-weight-heading: 500;
 
   --space-compact: 0.5rem;
   --space-row: 0.75rem;

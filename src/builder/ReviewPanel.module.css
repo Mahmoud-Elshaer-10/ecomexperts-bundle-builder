@@ -10,7 +10,6 @@
   margin: 0 0 25px;
   color: #484848;
   font-size: 12px;
-  font-weight: 500;
   letter-spacing: 1.6px;
   line-height: 1;
   text-transform: uppercase;
@@ -37,7 +36,7 @@
   color: #1f1f1f;
   font-size: 22px;
   font-weight: var(--font-weight-heading);
-  letter-spacing: 0.6px;
+  letter-spacing: 0.9px;
   line-height: 22px;
 }
 
@@ -45,9 +44,9 @@
   margin: 0;
   color: rgb(31 31 31 / 75%);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 425;
   line-height: 1.3;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.8px;
 }
 
 .group {
@@ -59,7 +58,7 @@
   margin: 0 0 8px;
   color: var(--color-review-section-heading);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 225;
   line-height: 16px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -111,14 +110,13 @@
 .itemName {
   min-width: 0;
   line-height: 16px;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.03em;
   overflow-wrap: break-word;
 }
 
 .productName,
-.planName,
 .required {
-  font-weight: 500;
+  font-weight: 425;
 }
 
 .planName {
@@ -126,7 +124,7 @@
   color: #000;
   font-size: 16px;
   line-height: 1;
-  letter-spacing: -0.002em;
+  letter-spacing: 0.01em;
 }
 
 .group[data-review-group='Plan'] .planName {
@@ -209,7 +207,7 @@
 
 .salePrice {
   color: var(--color-primary);
-  font-weight: 600;
+  font-weight: 525;
 }
 
 .visuallyHidden {
@@ -315,7 +313,7 @@
   margin: 0 0 4px;
   color: var(--color-savings);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 12px;
   letter-spacing: -0.056px;
   text-align: center;
@@ -337,7 +335,8 @@
   color: white;
   font: inherit;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: var(--font-weight-heading);
+  letter-spacing: 0.5px;
   line-height: 22px;
 }
 
@@ -357,6 +356,7 @@
   font-family: inherit;
   font-size: 14px;
   font-style: italic;
+  font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.016px;
   text-decoration: underline;
