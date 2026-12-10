@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import type { KeyboardEvent } from 'react'
 import { STEPS } from '../catalog/catalog'
 import type { Step } from '../catalog/catalog'
@@ -18,6 +18,26 @@ const stepDetails: Record<Step, { title: string; icon: string }> = {
 export function BuilderAccordion() {
   const { catalog, state, dispatch } = useBundle()
   const headers = useRef<Partial<Record<Step, HTMLButtonElement | null>>>({})
+  const pendingNavigation = useRef<{ step: Step; moveFocus: boolean } | null>(
+    null,
+  )
+
+  useLayoutEffect(() => {
+    const navigation = pendingNavigation.current
+    pendingNavigation.current = null
+    if (!navigation || navigation.step !== state.openStep) return
+
+    const header = headers.current[navigation.step]
+    if (!header) return
+
+    if (navigation.moveFocus) header.focus({ preventScroll: true })
+    const { top, bottom } = header.getBoundingClientRect()
+    if (top < 0 || bottom >= window.innerHeight) {
+      header
+        .closest('section')
+        ?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }
+  }, [state.openStep])
 
   function focusHeader(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let destination: Step
@@ -62,7 +82,12 @@ export function BuilderAccordion() {
                 aria-expanded={isOpen}
                 className={styles.headerButton}
                 id={`heading-${step}`}
-                onClick={() => dispatch({ type: 'toggle-step', step })}
+                onClick={() => {
+                  if (!isOpen) {
+                    pendingNavigation.current = { step, moveFocus: false }
+                  }
+                  dispatch({ type: 'toggle-step', step })
+                }}
                 onKeyDown={(event) => focusHeader(event, index)}
                 ref={(element) => {
                   headers.current[step] = element
@@ -105,8 +130,11 @@ export function BuilderAccordion() {
                 <button
                   className={styles.next}
                   onClick={() => {
+                    pendingNavigation.current = {
+                      step: nextStep,
+                      moveFocus: true,
+                    }
                     dispatch({ type: 'advance-step', step })
-                    headers.current[nextStep]?.focus()
                   }}
                   type="button"
                 >
