@@ -4,7 +4,7 @@ Frontend take-home. The interactive builder includes four accordion steps, a res
 
 ## Local setup
 
-Use Node.js 24 and npm. Run `npm ci`, then `npm run dev` to start Vite and a read-only JSON Server together. Vite proxies `/api/catalog` to JSON Server's `/catalog` resource. API failures surface a retryable error in the app.
+Use Node.js 24.15.0 or later within the 24.x release line and npm. Run `npm ci`, then `npm run dev` to start Vite and a read-only JSON Server together. Vite proxies `/api/catalog` to JSON Server's `/catalog` resource. API failures surface a retryable error in the app.
 
 CSS source maps are enabled in development so browser DevTools can link styles back to their source files.
 
@@ -43,9 +43,15 @@ Playwright starts and stops a preview server for the production build on port 41
 
 **Color contrast and design fidelity**
 
-The original Figma comparison-price color (`#6F7882`) produces a contrast ratio of approximately 4.05:1 against the review panel background (`#EDF4FF`), below the WCAG AA recommendation of 4.5:1 for normal text.
+The review panel uses the following text colors against its background (`#EDF4FF`):
 
-A darker alternative (`#66707A`, 4.56:1) was considered, but the original color was intentionally retained to honor the assignment's explicit design fidelity requirement.
+- Compare-at prices (`#6F7882`): 4.05:1.
+- Category headings (`#A8B2BD`): 1.94:1.
+- Savings callout (`#0AA288`): 2.90:1.
+
+These contrast ratios fall below the WCAG 2.2 AA minimum of 4.5:1 for normal text.
+
+A darker compare-at price color (`#66707A`, 4.56:1) was considered, but the original Figma color was intentionally retained to honor the assignment's explicit design fidelity requirement. The remaining contrast limitations are documented as known accessibility trade-offs in the current implementation, which retains all three text colors for Figma fidelity.
 
 ## Assets and typography
 
