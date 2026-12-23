@@ -2,6 +2,15 @@
 
 A responsive front-end take-home for configuring a Wyze security bundle. Four accordion steps share product selections with a live review of quantities, one-time costs, and monthly charges.
 
+## App preview
+
+On desktop, the order review sits beside the builder. On mobile, the cards stack in a single column with the review below the four steps.
+
+<p>
+  <a href="docs/screenshots/desktop.png"><img src="docs/screenshots/desktop.png" width="74%" alt="Desktop camera selection and order review showing separate one-time and monthly totals"></a>
+  <a href="docs/screenshots/mobile.png"><img src="docs/screenshots/mobile.png" width="24%" alt="Mobile camera cards with color choices, quantity controls and prices"></a>
+</p>
+
 ## Local setup
 
 Use Node.js 24.15.0 or later within the 24.x release line and npm.
